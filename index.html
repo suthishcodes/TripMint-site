@@ -10,9 +10,9 @@
   <link rel="icon" type="image/png" href="./tripmint-logo.png" />
 
   <!-- Preload Crisp Hero Visuals -->
-  <link rel="preload" as="image" href="./hero-horizon.webp" type="image/webp" />
+  <link rel="preload" as="image" href="./hero-flight-runway.webp" type="image/webp" />
   <link rel="preload" as="image" href="./hero-rail.webp" type="image/webp" />
-  <link rel="preload" as="image" href="./hero-flight.webp" type="image/webp" />
+  <link rel="preload" as="image" href="./hero-flight-sunset.webp" type="image/webp" />
     <link rel="preload" as="image" href="./hero-corridor.webp" type="image/webp" />
   <link rel="preload" as="image" href="./rec-station.webp" type="image/webp" />
   <link rel="preload" as="image" href="./rec-mist.webp" type="image/webp" />
@@ -207,7 +207,7 @@
         <div class="absolute inset-0 z-0 overflow-hidden">
           <!-- Angle 01: Dual Rail + Flight Sunrise Horizon (1797358259812.jpg) -->
           <div id="camLayer0" class="cam-layer absolute inset-0 w-full h-full opacity-100 will-change-transform">
-            <img src="./hero-horizon.webp" alt="Vande Bharat Express and Sunrise Flight Horizon"
+            <img src="./hero-flight-runway.webp" alt="Commercial Aircraft Approaching Illuminated Runway"
               decoding="sync" fetchpriority="high"
               class="crisp-hero-img w-full h-full object-cover object-center" />
           </div>
@@ -228,7 +228,7 @@
 
           <!-- Angle 04: 4K Sunrise Aircraft Wing Above Clouds (johan-van-wambeke-_2VioFUgQVg-unsplash.jpg) -->
           <div id="camLayer3" class="cam-layer absolute inset-0 w-full h-full opacity-0 will-change-transform">
-            <img src="./hero-flight.webp" alt="Aircraft Wing Above Sunrise Clouds"
+            <img src="./hero-flight-sunset.webp" alt="Aircraft Wing Above Golden Sunset Horizon"
               decoding="sync"
               class="crisp-hero-img w-full h-full object-cover object-center" />
           </div>
@@ -517,7 +517,7 @@
               target="_blank" rel="noopener noreferrer"
               class="ch2-card group relative h-[430px] rounded-3xl overflow-hidden border border-white/15 hover:border-mintBright transition-all duration-500 flex flex-col justify-between p-6 shadow-2xl">
               <img src="./rec-station.webp" alt="Chennai to Madurai Express Corridor"
-                class="crisp-hero-img absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" />
+                loading="eager" decoding="async" class="crisp-hero-img absolute inset-0 z-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" />
               <div class="absolute inset-0 bg-gradient-to-t from-[#06140E] via-[#06140E]/45 to-[#06140E]/30"></div>
 
               <!-- Top Badge -->
@@ -557,7 +557,7 @@
               target="_blank" rel="noopener noreferrer"
               class="ch2-card group relative h-[430px] rounded-3xl overflow-hidden border border-white/15 hover:border-mintBright transition-all duration-500 flex flex-col justify-between p-6 shadow-2xl">
               <img src="./rec-mist.webp" alt="Bengaluru to Chennai Morning Express"
-                class="crisp-hero-img absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" />
+                loading="eager" decoding="async" class="crisp-hero-img absolute inset-0 z-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" />
               <div class="absolute inset-0 bg-gradient-to-t from-[#06140E] via-[#06140E]/45 to-[#06140E]/30"></div>
 
               <div class="relative z-10 flex items-center justify-between">
@@ -595,7 +595,7 @@
               target="_blank" rel="noopener noreferrer"
               class="ch2-card group relative h-[430px] rounded-3xl overflow-hidden border border-white/15 hover:border-mintBright transition-all duration-500 flex flex-col justify-between p-6 shadow-2xl">
               <img src="./rec-headlight.webp" alt="Coimbatore to Chennai Overnight Express"
-                class="crisp-hero-img absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" />
+                loading="eager" decoding="async" class="crisp-hero-img absolute inset-0 z-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" />
               <div class="absolute inset-0 bg-gradient-to-t from-[#06140E] via-[#06140E]/45 to-[#06140E]/30"></div>
 
               <div class="relative z-10 flex items-center justify-between">
@@ -633,7 +633,7 @@
               target="_blank" rel="noopener noreferrer"
               class="ch2-card group relative h-[430px] rounded-3xl overflow-hidden border border-white/15 hover:border-gold transition-all duration-500 flex flex-col justify-between p-6 shadow-2xl">
               <img src="./rec-sunset.webp" alt="Metro City and International Flights"
-                class="crisp-hero-img absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" />
+                loading="eager" decoding="async" class="crisp-hero-img absolute inset-0 z-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" />
               <div class="absolute inset-0 bg-gradient-to-t from-[#06140E] via-[#06140E]/45 to-[#06140E]/30"></div>
 
               <div class="relative z-10 flex items-center justify-between">
@@ -710,7 +710,7 @@
     // 3. 4-Angle Porsche Camera View Configuration
     const cameraViews = [
       {
-        caption: '01 / 04 // Rail & Air Concierge • Scroll to inspect views',
+        caption: '01 / 04 // Flight & Rail Concierge • Scroll to inspect views',
         nextTitle: 'Next: Vande Bharat View',
         nextSub: '02 / 04 • Express Rail Fleet',
         nextThumb: './hero-rail.webp'
@@ -725,13 +725,13 @@
         caption: '03 / 04 // Overnight Express Corridors • All-Inclusive Fares',
         nextTitle: 'Next: Sunrise Flight View',
         nextSub: '04 / 04 • Domestic & Intl Air',
-        nextThumb: './hero-flight.webp'
+        nextThumb: './hero-flight-sunset.webp'
       },
       {
         caption: '04 / 04 // Domestic & International Flights • Zero Hidden Fees',
-        nextTitle: 'Back: Overview Horizon',
-        nextSub: '01 / 04 • Rail & Air Concierge',
-        nextThumb: './hero-horizon.webp'
+        nextTitle: 'Back: Runway Approach',
+        nextSub: '01 / 04 • Air & Rail Concierge',
+        nextThumb: './hero-flight-runway.webp'
       }
     ];
 
@@ -801,33 +801,39 @@
       }
     });
 
-        // Chapter 02 Entrance Animations
+        // Chapter 02 Entrance Animations (Safe immediate fallback + smooth scroll reveal)
     gsap.utils.toArray('.ch2-reveal').forEach((el) => {
-      gsap.from(el, {
-        y: 32,
-        opacity: 0,
-        duration: 0.8,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 86%',
-          once: true
+      gsap.fromTo(el,
+        { y: 24, opacity: 0.92 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.75,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 92%',
+            once: true
+          }
         }
-      });
+      );
     });
 
-    gsap.from('.ch2-card', {
-      y: 36,
-      opacity: 0,
-      duration: 0.75,
-      stagger: 0.1,
-      ease: 'power3.out',
-      scrollTrigger: {
-        trigger: '#tripmint-recommends',
-        start: 'top 82%',
-        once: true
+    gsap.fromTo('.ch2-card',
+      { y: 28, opacity: 0.95 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.7,
+        stagger: 0.1,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '#tripmint-recommends',
+          start: 'top 92%',
+          once: true
+        }
       }
-    });
+    );
 
     // Smooth anchor navigation via Lenis
     document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
