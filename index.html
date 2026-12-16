@@ -43,9 +43,10 @@
     }
   </script>
 
-  <!-- GSAP & ScrollTrigger -->
+  <!-- GSAP, ScrollTrigger & Lenis Smooth Scroll -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
 
   <style>
     body {
@@ -59,291 +60,464 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
-    /* Porsche Motorsport Editorial Architectural Grid Lines */
-    .porsche-grid-overlay {
-      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    /* Porsche Motorsport Architectural Grid Overlay */
+    .porsche-grid-lines {
+      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
       background-size: 25% 100%;
+    }
+
+    /* Shrinking Editorial Header States */
+    #mainHeader {
+      transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  backdrop-filter 0.45s ease,
+                  border-color 0.45s ease,
+                  height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #mainHeader.header-scrolled {
+      background-color: rgba(6, 20, 14, 0.90);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom-color: rgba(255, 255, 255, 0.12);
     }
 
     .tm-logo-img {
       object-fit: contain;
-      filter: drop-shadow(0 0 14px rgba(16, 185, 129, 0.35));
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(0 2px 16px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 14px rgba(16, 185, 129, 0.3));
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), height 0.4s ease;
     }
 
-    .tm-logo-hover:hover .tm-logo-img {
-      transform: scale(1.04);
+    /* Slide-Out Porsche Editorial Menu Drawer */
+    #menuDrawer {
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease;
+    }
+    #menuDrawer.drawer-closed {
+      transform: translateX(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    #menuDrawer.drawer-open {
+      transform: translateX(0%);
+      opacity: 1;
+      pointer-events: auto;
     }
 
-    /* Perforated E-Ticket Cutout */
+    /* Perforated E-Ticket Divider */
     .ticket-perforation {
       background-image: radial-gradient(circle at 0 50%, #06140E 10px, transparent 11px),
         radial-gradient(circle at 100% 50%, #06140E 10px, transparent 11px);
     }
 
-    /* Smooth Ken Burns Drift on Hero Visual */
-    @keyframes heroKenBurns {
-      0% { transform: scale(1.02) translate3d(0, 0, 0); }
-      50% { transform: scale(1.08) translate3d(-1.2%, -0.8%, 0); }
-      100% { transform: scale(1.02) translate3d(0, 0, 0); }
-    }
-    .hero-bg-motion {
-      animation: heroKenBurns 22s ease-in-out infinite;
-    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #06140E; }
+    ::-webkit-scrollbar-thumb { background: #16A34A; border-radius: 999px; }
   </style>
 </head>
 
 <body class="antialiased selection:bg-mintBright selection:text-forest">
 
-  <!-- Top Scroll Progress Indicator -->
-  <div class="fixed top-0 left-0 right-0 h-[2px] z-50 bg-white/10">
-    <div id="scrollProgress" class="h-full bg-gradient-to-r from-mintBright to-gold w-0"></div>
+  <!-- Top Scroll Progress Line -->
+  <div class="fixed top-0 left-0 right-0 h-[2px] z-[60] bg-white/10">
+    <div id="scrollProgress" class="h-full bg-gradient-to-r from-mintBright via-emerald-300 to-gold w-0"></div>
   </div>
 
   <!-- ========================================================= -->
-  <!-- STICKY EDITORIAL NAVBAR (PORSCHE MOTORSPORT STYLE)        -->
+  <!-- PORSCHE MOTORSPORT STYLE HEADER (LEFT MENU | CENTER LOGO | RIGHT CTA) -->
   <!-- ========================================================= -->
-  <header class="fixed top-0 left-0 right-0 z-40 bg-forest/75 backdrop-blur-xl border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between">
-      <!-- Brand Logo -->
-      <a href="#chapter-01" class="flex items-center gap-3 tm-logo-hover" aria-label="TripMint Home">
-        <img src="./tripmint-logo.png" alt="TripMint" class="h-10 sm:h-11 w-auto tm-logo-img" />
-      </a>
+  <header id="mainHeader" class="fixed top-0 left-0 right-0 z-50 h-20 sm:h-24 border-b border-transparent">
+    <div class="max-w-[1440px] mx-auto h-full px-4 sm:px-8 lg:px-12 grid grid-cols-3 items-center">
 
-      <!-- Chapter Navigation Links -->
-      <nav class="hidden lg:flex items-center gap-8 text-xs font-display font-bold uppercase tracking-[0.16em] text-slate-300">
-        <a href="#chapter-01" class="text-white border-b-2 border-mintBright pb-1">01 Overview</a>
-        <a href="#chapter-02" class="hover:text-white transition">02 The Contrast</a>
-        <a href="#chapter-03" class="hover:text-white transition">03 How It Works</a>
-        <a href="#chapter-04" class="hover:text-white transition">04 Recommends</a>
-        <a href="#chapter-05" class="hover:text-white transition">05 Boarding Pass</a>
-      </nav>
+      <!-- LEFT: Minimal Editorial Menu Trigger -->
+      <div class="flex items-center justify-start">
+        <button type="button" id="openMenuBtn" onclick="toggleMenuDrawer(true)"
+          aria-label="Open Navigation Menu"
+          class="group inline-flex items-center gap-3 text-white hover:text-mintBright transition py-2 pr-3 focus:outline-none">
+          <span class="w-9 h-9 rounded-full border border-white/20 group-hover:border-mintBright bg-black/25 backdrop-blur-md flex flex-col items-center justify-center gap-1.5 transition">
+            <span class="w-4 h-[1.5px] bg-white group-hover:bg-mintBright transition"></span>
+            <span class="w-4 h-[1.5px] bg-white group-hover:bg-mintBright transition"></span>
+          </span>
+          <span class="hidden sm:inline-block font-display font-bold text-xs uppercase tracking-[0.22em]">
+            Menu
+          </span>
+        </button>
+      </div>
 
-      <!-- Direct WhatsApp Action -->
-      <div class="flex items-center gap-3">
-        <span class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-300 bg-white/5 border border-white/10 px-3 py-1.5 rounded-full">
-          <span class="w-1.5 h-1.5 rounded-full bg-mintBright animate-pulse"></span>
-          Desk Open • 8 AM – 10 PM
-        </span>
+      <!-- CENTER: Official TripMint Brand Logo -->
+      <div class="flex items-center justify-center">
+        <a href="#chapter-01" aria-label="TripMint Home" class="block">
+          <img id="headerLogo" src="./tripmint-logo.png" alt="TripMint — Travel Smart. Travel Easy."
+            class="h-11 sm:h-14 w-auto tm-logo-img hover:scale-105" />
+        </a>
+      </div>
 
+      <!-- RIGHT: Single Direct WhatsApp Booking CTA -->
+      <div class="flex items-center justify-end">
         <a href="https://wa.me/919087996351?text=Hi%20TripMint!%20I%20would%20like%20to%20book%20a%20confirmed%20ticket."
           target="_blank" rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 bg-gold hover:bg-yellow-300 text-forest font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider px-4 sm:px-5 py-2.5 rounded-full transition transform hover:scale-105 shadow-lg">
-          <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          class="inline-flex items-center gap-2 bg-gold hover:bg-yellow-300 text-forest font-display font-extrabold text-xs sm:text-[13px] uppercase tracking-[0.14em] px-4 sm:px-6 py-2.5 sm:py-3 rounded-full shadow-[0_8px_24px_rgba(250,204,21,0.28)] transition transform hover:scale-105">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 shrink-0" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path fill="#16A34A" d="M12 0C5.373 0 0 5.373 0 12c0 2.12.553 4.11 1.52 5.84L0 24l6.335-1.48A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0Z"/>
             <path fill="#FFFFFF" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.058-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.173.198-.297.297-.495.099-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.241-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.793.371-.272.297-1.04 1.016-1.04 2.479s1.065 2.875 1.213 3.073c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.626.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347Z"/>
           </svg>
-          <span>Book Now</span>
+          <span class="hidden sm:inline">Book Ticket</span>
+          <span class="sm:hidden">Book</span>
         </a>
       </div>
     </div>
   </header>
 
+  <!-- ========================================================= -->
+  <!-- FULL-HEIGHT PROFESSIONAL TRAVEL AGENCY MENU DRAWER        -->
+  <!-- ========================================================= -->
+  <div id="menuBackdrop" onclick="toggleMenuDrawer(false)"
+    class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-400"></div>
+
+  <aside id="menuDrawer" aria-label="Travel Services Navigation"
+    class="drawer-closed fixed top-0 left-0 bottom-0 z-[55] w-full max-w-md bg-[#06140E] border-r border-white/15 flex flex-col justify-between p-6 sm:p-10 overflow-y-auto">
+    <div>
+      <!-- Drawer Top Bar -->
+      <div class="flex items-center justify-between pb-6 border-b border-white/10">
+        <img src="./tripmint-logo.png" alt="TripMint" class="h-10 w-auto tm-logo-img" />
+        <button type="button" onclick="toggleMenuDrawer(false)" aria-label="Close Menu"
+          class="w-10 h-10 rounded-full border border-white/15 hover:border-mintBright text-slate-300 hover:text-white flex items-center justify-center transition">
+          <i class="ph ph-x text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Professional Travel Agency Menu Items -->
+      <nav class="mt-8 space-y-2">
+        <p class="text-[10px] font-display font-bold uppercase tracking-[0.25em] text-mintBright mb-4">
+          Booking Services &amp; Desk
+        </p>
+
+        <a href="#chapter-01" onclick="toggleMenuDrawer(false)"
+          class="group flex items-center justify-between py-3.5 px-4 rounded-2xl hover:bg-white/5 border border-transparent hover:border-white/10 transition">
+          <div>
+            <span class="text-[11px] font-display font-bold text-gold tracking-widest uppercase block">01 • Rail &amp; Tatkal</span>
+            <span class="font-display font-bold text-lg text-white group-hover:text-mintBright transition">Train &amp; Tatkal Reservations</span>
+          </div>
+          <i class="ph ph-arrow-up-right text-slate-400 group-hover:text-mintBright text-xl transition"></i>
+        </a>
+
+        <a href="#chapter-01" onclick="switchHeroMode('flight'); toggleMenuDrawer(false);"
+          class="group flex items-center justify-between py-3.5 px-4 rounded-2xl hover:bg-white/5 border border-transparent hover:border-white/10 transition">
+          <div>
+            <span class="text-[11px] font-display font-bold text-gold tracking-widest uppercase block">02 • Air Travel</span>
+            <span class="font-display font-bold text-lg text-white group-hover:text-mintBright transition">Domestic &amp; International Flights</span>
+          </div>
+          <i class="ph ph-arrow-up-right text-slate-400 group-hover:text-mintBright text-xl transition"></i>
+        </a>
+
+        <a href="#chapter-02" onclick="toggleMenuDrawer(false)"
+          class="group flex items-center justify-between py-3.5 px-4 rounded-2xl hover:bg-white/5 border border-transparent hover:border-white/10 transition">
+          <div>
+            <span class="text-[11px] font-display font-bold text-mintBright tracking-widest uppercase block">03 • TripMint Recommends</span>
+            <span class="font-display font-bold text-lg text-white group-hover:text-mintBright transition">Popular Express Corridors</span>
+          </div>
+          <i class="ph ph-arrow-up-right text-slate-400 group-hover:text-mintBright text-xl transition"></i>
+        </a>
+
+        <a href="#chapter-03" onclick="toggleMenuDrawer(false)"
+          class="group flex items-center justify-between py-3.5 px-4 rounded-2xl hover:bg-white/5 border border-transparent hover:border-white/10 transition">
+          <div>
+            <span class="text-[11px] font-display font-bold text-mintBright tracking-widest uppercase block">04 • How It Works</span>
+            <span class="font-display font-bold text-lg text-white group-hover:text-mintBright transition">3-Step WhatsApp Booking</span>
+          </div>
+          <i class="ph ph-arrow-up-right text-slate-400 group-hover:text-mintBright text-xl transition"></i>
+        </a>
+
+        <a href="#chapter-04" onclick="toggleMenuDrawer(false)"
+          class="group flex items-center justify-between py-3.5 px-4 rounded-2xl hover:bg-white/5 border border-transparent hover:border-white/10 transition">
+          <div>
+            <span class="text-[11px] font-display font-bold text-mintBright tracking-widest uppercase block">05 • Guidelines</span>
+            <span class="font-display font-bold text-lg text-white group-hover:text-mintBright transition">Tatkal Rules &amp; Cancellation Policy</span>
+          </div>
+          <i class="ph ph-arrow-up-right text-slate-400 group-hover:text-mintBright text-xl transition"></i>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Drawer Bottom Concierge Desk Info -->
+    <div class="pt-6 border-t border-white/10 space-y-4">
+      <div class="bg-forestCard rounded-2xl p-4 border border-mintBright/20">
+        <div class="flex items-center justify-between text-xs mb-1.5">
+          <span class="text-mintBright font-bold uppercase tracking-wider flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-mintBright animate-ping"></span> Live Booking Desk
+          </span>
+          <span class="text-slate-400">8:00 AM – 10:00 PM IST</span>
+        </div>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Share passenger details at least <strong class="text-white">1 hour prior</strong> to Tatkal window opening.
+        </p>
+      </div>
+
+      <a href="https://wa.me/919087996351?text=Hi%20TripMint!%20I%20would%20like%20to%20book%20a%20ticket."
+        target="_blank" rel="noopener noreferrer"
+        class="w-full inline-flex items-center justify-center gap-2.5 bg-gold hover:bg-yellow-300 text-forest font-display font-extrabold text-xs uppercase tracking-widest py-3.5 rounded-xl transition">
+        <span>Chat on WhatsApp • +91 9087996351</span>
+        <i class="ph ph-arrow-right text-base"></i>
+      </a>
+    </div>
+  </aside>
+
   <main>
     <!-- ========================================================= -->
-    <!-- CHAPTER 01: FULL-BLEED CINEMATIC HERO                     -->
+    <!-- CHAPTER 01: SCROLL-PINNED CINEMATIC HERO (PORSCHE STYLE)  -->
     <!-- ========================================================= -->
-    <section id="chapter-01" class="relative min-h-[100dvh] flex flex-col justify-between pt-24 sm:pt-28 overflow-hidden">
+    <section id="chapter-01" class="relative bg-forest">
+      <!-- Pinned 100vh Stage that animates cleanly on scroll -->
+      <div id="heroPinStage" class="relative h-[100dvh] w-full overflow-hidden flex flex-col justify-between">
 
-      <!-- Full-Bleed Real Photography Backdrop (Rail + Flight Interactive Toggle) -->
-      <div class="absolute inset-0 z-0">
-        <!-- Rail Background (From user's uploaded golden-hour rail corridor photo) -->
-        <img id="heroBgRail" src="./hero-rail.webp" alt="Express train gliding at golden hour"
-          class="absolute inset-0 w-full h-full object-cover object-center hero-bg-motion transition-opacity duration-700 opacity-100" />
-        <!-- Flight Background (From user's uploaded golden sunrise wing photo) -->
-        <img id="heroBgFlight" src="./hero-flight.webp" alt="Aircraft wing above golden sunrise clouds"
-          class="absolute inset-0 w-full h-full object-cover object-center hero-bg-motion transition-opacity duration-700 opacity-0" />
-
-        <!-- Editorial Dark Forest Vignette & Architectural Grid -->
-        <div class="absolute inset-0 bg-gradient-to-r from-[#06140E]/95 via-[#06140E]/75 to-[#06140E]/45"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-[#06140E] via-transparent to-[#06140E]/70"></div>
-        <div class="absolute inset-0 porsche-grid-overlay pointer-events-none"></div>
-      </div>
-
-      <!-- Main Hero Content Container -->
-      <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-8 my-auto py-8">
-        <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-
-          <!-- Left Column: Porsche-Style Bold Display Typography & CTAs -->
-          <div class="lg:col-span-7">
-            <!-- Chapter Eyebrow & Mode Switcher -->
-            <div class="hero-stagger flex flex-wrap items-center gap-3 mb-6">
-              <span class="inline-flex items-center gap-2 text-xs font-display font-bold uppercase tracking-[0.22em] text-gold">
-                <span class="w-6 h-[2px] bg-gold"></span>
-                Chapter 01 // Confirmed Journeys
-              </span>
-
-              <!-- Interactive Rail / Flight Visual Switcher -->
-              <div class="inline-flex items-center bg-white/10 backdrop-blur-md p-1 rounded-full border border-white/15">
-                <button type="button" id="btnModeRail" onclick="switchHeroMode('rail')"
-                  class="px-3 py-1 rounded-full text-[11px] font-display font-bold uppercase tracking-wider bg-mintBright text-forest transition">
-                  Rail &amp; Tatkal
-                </button>
-                <button type="button" id="btnModeFlight" onclick="switchHeroMode('flight')"
-                  class="px-3 py-1 rounded-full text-[11px] font-display font-bold uppercase tracking-wider text-slate-300 hover:text-white transition">
-                  Flights
-                </button>
-              </div>
-            </div>
-
-            <!-- Display Headline -->
-            <h1 class="hero-stagger font-display font-extrabold text-4xl sm:text-6xl lg:text-[4.25rem] leading-[1.04] tracking-tight text-white mb-6">
-              Skip the Portal Stress.<br />
-              <span class="text-transparent bg-clip-text bg-gradient-to-r from-mintBright via-emerald-300 to-gold">
-                Board Confirmed.
-              </span>
-            </h1>
-
-            <!-- Sub-headline -->
-            <p class="hero-stagger text-slate-200 text-base sm:text-lg max-w-xl leading-relaxed mb-8 font-normal">
-              No IRCTC server timeouts, waitlist guesswork, or hidden convenience fees. Message <strong class="text-white">TripMint</strong> on WhatsApp — our human booking desk locks in your confirmed train, Tatkal, or flight ticket.
-            </p>
-
-            <!-- Primary & Secondary Action Buttons -->
-            <div class="hero-stagger flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-              <a id="heroPrimaryCta"
-                href="https://wa.me/919087996351?text=Hi%20TripMint!%20I%20would%20like%20to%20book%20a%20confirmed%20ticket."
-                target="_blank" rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-3 bg-gold hover:bg-yellow-300 text-forest font-display font-extrabold text-sm sm:text-base uppercase tracking-wider px-7 py-4 rounded-xl shadow-[0_12px_32px_rgba(250,204,21,0.28)] transition transform hover:-translate-y-0.5 min-h-[54px]">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                  <path fill="#16A34A" d="M12 0C5.373 0 0 5.373 0 12c0 2.12.553 4.11 1.52 5.84L0 24l6.335-1.48A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0Z"/>
-                  <path fill="#FFFFFF" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.058-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.173.198-.297.297-.495.099-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.241-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.793.371-.272.297-1.04 1.016-1.04 2.479s1.065 2.875 1.213 3.073c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.626.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347Z"/>
-                </svg>
-                <span>Book via WhatsApp</span>
-              </a>
-
-              <a href="#chapter-02"
-                class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl border border-white/20 hover:border-mintBright bg-white/5 hover:bg-white/10 backdrop-blur-md text-white font-display font-bold text-sm uppercase tracking-wider transition min-h-[54px]">
-                <span>Explore Journey</span>
-                <i class="ph ph-arrow-down-right text-mintBright text-lg"></i>
-              </a>
-            </div>
+        <!-- Layer 1: Full-Bleed Multi-Scene Photography with Scroll Zoom & Crossfade -->
+        <div class="absolute inset-0 z-0">
+          <!-- Stage A: Rail & Tatkal Visual (From user's uploaded golden-hour express train image) -->
+          <div id="heroLayerRail" class="absolute inset-0 w-full h-full will-change-transform" style="transform: scale(1.14);">
+            <img src="./hero-rail.webp" alt="Express train gliding through golden hour tracks"
+              class="w-full h-full object-cover object-center" />
           </div>
 
-          <!-- Right Column: Live Confirmed Boarding Pass Telemetry Card -->
-          <div class="lg:col-span-5 flex justify-center lg:justify-end">
-            <div id="heroBoardingCard"
-              class="hero-stagger w-full max-w-md bg-white text-forest rounded-2xl shadow-[0_25px_70px_rgba(0,0,0,0.65)] overflow-hidden border border-white/20">
-              <!-- Card Top Header -->
-              <div class="bg-[#06140E] px-6 py-3.5 flex items-center justify-between border-b border-mintBright/30">
-                <img src="./tripmint-logo.png" alt="TripMint" class="h-6 w-auto tm-logo-img" />
-                <span id="cardServiceBadge"
-                  class="text-[11px] font-display font-bold uppercase tracking-widest px-2.5 py-0.5 rounded bg-mint/20 text-mintBright border border-mintBright/30">
-                  TATKAL PRIORITY
+          <!-- Stage B: Flights Visual (From user's uploaded sunrise aircraft wing image) -->
+          <div id="heroLayerFlight" class="absolute inset-0 w-full h-full opacity-0 will-change-transform" style="transform: scale(1.14);">
+            <img src="./hero-flight.webp" alt="Commercial aircraft wing above golden sunrise clouds"
+              class="w-full h-full object-cover object-center" />
+          </div>
+
+          <!-- Editorial Dark Forest Vignette & Architectural Grid -->
+          <div class="absolute inset-0 bg-gradient-to-r from-[#06140E]/92 via-[#06140E]/68 to-[#06140E]/35"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#06140E] via-transparent to-[#06140E]/65"></div>
+          <div class="absolute inset-0 porsche-grid-lines pointer-events-none"></div>
+        </div>
+
+        <!-- Layer 2: Foreground Editorial Content & Live Boarding Pass -->
+        <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12 my-auto pt-20">
+          <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+            <!-- Left Column: Editorial Headline & Scroll-Driven Stage Copy -->
+            <div class="lg:col-span-7">
+              <div class="hero-entrance flex flex-wrap items-center gap-3 mb-5">
+                <span id="heroChapterTag"
+                  class="inline-flex items-center gap-2.5 text-xs font-display font-bold uppercase tracking-[0.24em] text-gold">
+                  <span class="w-7 h-[2px] bg-gold"></span>
+                  Chapter 01 // Rail &amp; Tatkal Desk
                 </span>
+
+                <!-- Manual Mode Pill Switcher (also syncs with scroll!) -->
+                <div class="inline-flex items-center bg-black/40 backdrop-blur-md p-1 rounded-full border border-white/15">
+                  <button type="button" id="pillRail" onclick="switchHeroMode('rail')"
+                    class="px-3 py-1 rounded-full text-[11px] font-display font-bold uppercase tracking-wider bg-mintBright text-forest transition">
+                    Train &amp; Tatkal
+                  </button>
+                  <button type="button" id="pillFlight" onclick="switchHeroMode('flight')"
+                    class="px-3 py-1 rounded-full text-[11px] font-display font-bold uppercase tracking-wider text-slate-300 hover:text-white transition">
+                    Flights
+                  </button>
+                </div>
               </div>
 
-              <!-- Route & Train/Flight Details -->
-              <div class="p-6">
-                <div class="flex items-center justify-between mb-5">
-                  <div>
-                    <p class="text-[10px] font-display font-bold uppercase tracking-widest text-slate-400">Origin</p>
-                    <p id="cardFromCity" class="font-display font-extrabold text-2xl text-forest">CHENNAI</p>
-                    <p id="cardFromCode" class="text-xs font-medium text-slate-500">MS • Egmore</p>
-                  </div>
+              <!-- Bold Porsche-Style Display Title -->
+              <h1 id="heroTitle"
+                class="hero-entrance font-display font-extrabold text-4xl sm:text-6xl lg:text-[4.4rem] leading-[1.03] tracking-tight text-white mb-6">
+                Confirmed Journeys.<br />
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-mintBright via-emerald-300 to-gold">
+                  Zero Portal Stress.
+                </span>
+              </h1>
 
-                  <div class="flex flex-col items-center px-3">
-                    <span id="cardDuration" class="text-[10px] font-bold text-slate-500 mb-1">5h 35m</span>
-                    <div class="w-20 h-[2px] bg-mintBright relative flex items-center justify-center">
-                      <span class="bg-white px-1.5 text-mint text-base">
-                        <i id="cardModeIcon" class="ph ph-train"></i>
-                      </span>
-                    </div>
-                    <span id="cardServiceName" class="text-[10px] font-semibold text-mint mt-1">Vande Bharat / Pandian</span>
-                  </div>
+              <!-- Dynamic Stage Description -->
+              <p id="heroSubtitle"
+                class="hero-entrance text-slate-200 text-base sm:text-lg max-w-xl leading-relaxed mb-8">
+                Skip IRCTC server timeouts and waitlist guesswork. Message <strong class="text-white">TripMint</strong> on WhatsApp — our dedicated booking desk secures your confirmed train, Tatkal, or flight ticket.
+              </p>
 
-                  <div class="text-right">
-                    <p class="text-[10px] font-display font-bold uppercase tracking-widest text-slate-400">Destination</p>
-                    <p id="cardToCity" class="font-display font-extrabold text-2xl text-forest">MADURAI</p>
-                    <p id="cardToCode" class="text-xs font-medium text-slate-500">MDU • Junction</p>
-                  </div>
+              <!-- Primary & Secondary Action CTAs -->
+              <div class="hero-entrance flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                <a href="https://wa.me/919087996351?text=Hi%20TripMint!%20I%20would%20like%20to%20book%20a%20confirmed%20ticket."
+                  target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-3 bg-gold hover:bg-yellow-300 text-forest font-display font-extrabold text-xs sm:text-sm uppercase tracking-[0.15em] px-7 py-4 rounded-xl shadow-[0_12px_34px_rgba(250,204,21,0.3)] transition transform hover:-translate-y-0.5 min-h-[54px]">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path fill="#16A34A" d="M12 0C5.373 0 0 5.373 0 12c0 2.12.553 4.11 1.52 5.84L0 24l6.335-1.48A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0Z"/>
+                    <path fill="#FFFFFF" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.058-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.173.198-.297.297-.495.099-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.241-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.793.371-.272.297-1.04 1.016-1.04 2.479s1.065 2.875 1.213 3.073c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.626.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347Z"/>
+                  </svg>
+                  <span>Book via WhatsApp</span>
+                </a>
+
+                <button type="button" onclick="toggleMenuDrawer(true)"
+                  class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl border border-white/20 hover:border-mintBright bg-white/5 hover:bg-white/10 backdrop-blur-md text-white font-display font-bold text-xs sm:text-sm uppercase tracking-[0.15em] transition min-h-[54px]">
+                  <span>View Services</span>
+                  <i class="ph ph-list text-mintBright text-lg"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Column: Live Confirmed E-Ticket Card (Parallax & Scroll Reactive) -->
+            <div class="lg:col-span-5 flex justify-center lg:justify-end">
+              <div id="heroTicketWidget"
+                class="hero-entrance w-full max-w-md bg-white text-forest rounded-2xl shadow-[0_28px_80px_rgba(0,0,0,0.72)] overflow-hidden border border-white/20 will-change-transform">
+                <!-- Ticket Top Header -->
+                <div class="bg-[#06140E] px-6 py-3.5 flex items-center justify-between border-b border-mintBright/30">
+                  <img src="./tripmint-logo.png" alt="TripMint" class="h-6 w-auto tm-logo-img" />
+                  <span id="cardServiceBadge"
+                    class="text-[10px] font-display font-bold uppercase tracking-[0.18em] px-2.5 py-1 rounded bg-mint/20 text-mintBright border border-mintBright/30">
+                    TATKAL PRIORITY
+                  </span>
                 </div>
 
-                <!-- Status Transformation Strip -->
-                <div class="bg-slate-100 rounded-xl p-4 flex items-center justify-between border border-slate-200">
-                  <div>
-                    <p class="text-[10px] uppercase tracking-wider text-slate-500 font-bold mb-1">Ticket Allocation</p>
-                    <div class="flex items-center gap-2">
-                      <span id="cardOldStatus" class="text-red-500/80 line-through font-display font-bold text-sm">WL 47</span>
-                      <i class="ph ph-arrow-right text-slate-400 text-xs"></i>
-                      <span class="inline-flex items-center gap-1 bg-mint/15 border border-mint text-mint font-display font-extrabold text-xs px-2.5 py-0.5 rounded">
-                        CONFIRMED <i class="ph ph-check-bold"></i>
-                      </span>
+                <!-- Route Telemetry -->
+                <div class="p-6">
+                  <div class="flex items-center justify-between mb-5">
+                    <div>
+                      <p class="text-[10px] font-display font-bold uppercase tracking-widest text-slate-400">From</p>
+                      <p id="cardFromCity" class="font-display font-extrabold text-2xl text-forest">CHENNAI</p>
+                      <p id="cardFromCode" class="text-xs font-medium text-slate-500">MS • Egmore</p>
+                    </div>
+
+                    <div class="flex flex-col items-center px-3">
+                      <span id="cardDuration" class="text-[10px] font-bold text-slate-500 mb-1">5h 35m</span>
+                      <div class="w-20 h-[2px] bg-mintBright relative flex items-center justify-center">
+                        <span class="bg-white px-1.5 text-mint text-base">
+                          <i id="cardModeIcon" class="ph ph-train"></i>
+                        </span>
+                      </div>
+                      <span id="cardServiceName" class="text-[10px] font-semibold text-mint mt-1">Vande Bharat / Pandian</span>
+                    </div>
+
+                    <div class="text-right">
+                      <p class="text-[10px] font-display font-bold uppercase tracking-widest text-slate-400">To</p>
+                      <p id="cardToCity" class="font-display font-extrabold text-2xl text-forest">MADURAI</p>
+                      <p id="cardToCode" class="text-xs font-medium text-slate-500">MDU • Junction</p>
                     </div>
                   </div>
-                  <div class="text-right">
-                    <p class="text-[10px] uppercase text-slate-400 font-bold">Fare Quote</p>
-                    <p class="text-xs font-extrabold text-forest">All-Inclusive</p>
+
+                  <!-- Status Transformation Box -->
+                  <div class="bg-slate-100 rounded-xl p-4 flex items-center justify-between border border-slate-200">
+                    <div>
+                      <p class="text-[10px] uppercase tracking-wider text-slate-500 font-bold mb-1">Allocation Status</p>
+                      <div class="flex items-center gap-2">
+                        <span id="cardOldStatus" class="text-red-500/80 line-through font-display font-bold text-sm">WL 47</span>
+                        <i class="ph ph-arrow-right text-slate-400 text-xs"></i>
+                        <span class="inline-flex items-center gap-1 bg-mint/15 border border-mint text-mint font-display font-extrabold text-xs px-2.5 py-0.5 rounded">
+                          CONFIRMED <i class="ph ph-check-bold"></i>
+                        </span>
+                      </div>
+                    </div>
+                    <div class="text-right">
+                      <p class="text-[10px] uppercase text-slate-400 font-bold">Pricing</p>
+                      <p class="text-xs font-extrabold text-forest">All-Inclusive</p>
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              <!-- Perforated Divider -->
-              <div class="h-5 ticket-perforation flex items-center px-6">
-                <div class="w-full border-t-2 border-dashed border-slate-300"></div>
-              </div>
-
-              <!-- Card Footer -->
-              <div class="px-6 pb-5 pt-1 flex items-center justify-between">
-                <div>
-                  <p class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Direct Delivery</p>
-                  <p class="text-xs font-bold text-forest">E-Ticket PDF on WhatsApp</p>
+                <!-- Perforated Edge -->
+                <div class="h-5 ticket-perforation flex items-center px-6">
+                  <div class="w-full border-t-2 border-dashed border-slate-300"></div>
                 </div>
-                <span class="text-[11px] font-display font-bold text-mint bg-mint/10 px-3 py-1 rounded-full">
-                  +91 9087996351
-                </span>
+
+                <!-- Footer -->
+                <div class="px-6 pb-5 pt-1 flex items-center justify-between">
+                  <div>
+                    <p class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Ticket Delivery</p>
+                    <p class="text-xs font-bold text-forest">Direct PDF on WhatsApp</p>
+                  </div>
+                  <span class="text-[11px] font-display font-bold text-mint bg-mint/10 px-3 py-1 rounded-full">
+                    +91 9087996351
+                  </span>
+                </div>
               </div>
             </div>
-          </div>
 
-        </div>
-      </div>
-
-      <!-- Bottom Telemetry Metrics Bar (Porsche Motorsport Style) -->
-      <div class="relative z-10 border-t border-white/10 bg-[#06140E]/85 backdrop-blur-xl">
-        <div class="max-w-7xl mx-auto px-4 sm:px-8 py-4 sm:py-5 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 items-center">
-          <div>
-            <p class="font-display font-extrabold text-xl sm:text-2xl text-white">~10 Mins</p>
-            <p class="text-[11px] uppercase tracking-wider text-slate-400 font-medium">Avg. WhatsApp Response</p>
-          </div>
-          <div>
-            <p class="font-display font-extrabold text-xl sm:text-2xl text-mintBright">1 Hour Prior</p>
-            <p class="text-[11px] uppercase tracking-wider text-slate-400 font-medium">Tatkal Intake Cut-off</p>
-          </div>
-          <div>
-            <p class="font-display font-extrabold text-xl sm:text-2xl text-gold">All-Inclusive</p>
-            <p class="text-[11px] uppercase tracking-wider text-slate-400 font-medium">Upfront Transparent Fares</p>
-          </div>
-          <div class="hidden lg:flex items-center justify-end gap-2 text-xs font-display font-bold uppercase tracking-widest text-slate-400">
-            <span>Scroll to Chapter 02</span>
-            <i class="ph ph-caret-down text-mintBright animate-bounce"></i>
           </div>
         </div>
+
+        <!-- Layer 3: Bottom Porsche Telemetry & Scroll Progress Strip -->
+        <div class="relative z-10 border-t border-white/10 bg-[#06140E]/85 backdrop-blur-xl">
+          <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-4 grid grid-cols-2 lg:grid-cols-4 gap-4 items-center">
+            <div>
+              <p class="font-display font-extrabold text-lg sm:text-xl text-white">~10 Mins</p>
+              <p class="text-[10px] sm:text-[11px] uppercase tracking-wider text-slate-400 font-medium">Avg. WhatsApp Response</p>
+            </div>
+            <div>
+              <p class="font-display font-extrabold text-lg sm:text-xl text-mintBright">1 Hour Prior</p>
+              <p class="text-[10px] sm:text-[11px] uppercase tracking-wider text-slate-400 font-medium">Tatkal Intake Cut-off</p>
+            </div>
+            <div>
+              <p class="font-display font-extrabold text-lg sm:text-xl text-gold">All-Inclusive</p>
+              <p class="text-[10px] sm:text-[11px] uppercase tracking-wider text-slate-400 font-medium">Transparent Upfront Fares</p>
+            </div>
+            <div class="hidden lg:flex items-center justify-end gap-3">
+              <div class="w-28 h-1 bg-white/15 rounded-full overflow-hidden">
+                <div id="heroStageBar" class="h-full bg-gold w-1/2 transition-all duration-150"></div>
+              </div>
+              <span id="heroStageIndicator" class="text-[11px] font-display font-bold uppercase tracking-widest text-slate-300">
+                01 / 02 Rail
+              </span>
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
 
-    <!-- Placeholder Anchor for Chapter 02 (Next Step) -->
+    <!-- Anchors for Upcoming Chapters (Will be populated next) -->
     <div id="chapter-02"></div>
+    <div id="chapter-03"></div>
+    <div id="chapter-04"></div>
   </main>
 
   <script>
     gsap.registerPlugin(ScrollTrigger);
 
-    // Entrance Stagger Animation (Porsche Motorsport crisp easing)
-    gsap.from('.hero-stagger', {
-      y: 26,
+    // 1. Lenis Inertial Smooth Scroll (Gives the exact heavy, luxury Porsche Motorsport scroll feel)
+    if (typeof Lenis !== 'undefined') {
+      const lenis = new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true
+      });
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add((time) => lenis.raf(time * 1000));
+      gsap.ticker.lagSmoothing(0);
+    }
+
+    // 2. Slide-Out Navigation Drawer Controller
+    function toggleMenuDrawer(open) {
+      const drawer = document.getElementById('menuDrawer');
+      const backdrop = document.getElementById('menuBackdrop');
+      if (open) {
+        drawer.classList.remove('drawer-closed');
+        drawer.classList.add('drawer-open');
+        backdrop.classList.remove('opacity-0', 'pointer-events-none');
+        backdrop.classList.add('opacity-100', 'pointer-events-auto');
+      } else {
+        drawer.classList.remove('drawer-open');
+        drawer.classList.add('drawer-closed');
+        backdrop.classList.remove('opacity-100', 'pointer-events-auto');
+        backdrop.classList.add('opacity-0', 'pointer-events-none');
+      }
+    }
+
+    // 3. Initial Hero Stagger Entrance
+    gsap.from('.hero-entrance', {
+      y: 28,
       opacity: 0,
-      duration: 0.75,
-      stagger: 0.1,
+      duration: 0.85,
+      stagger: 0.12,
       ease: 'power3.out'
     });
 
-    // Interactive Rail vs Flight Hero Switcher (Uses user's uploaded images)
-    function switchHeroMode(mode) {
-      const railImg = document.getElementById('heroBgRail');
-      const flightImg = document.getElementById('heroBgFlight');
-      const btnRail = document.getElementById('btnModeRail');
-      const btnFlight = document.getElementById('btnModeFlight');
+    // 4. Sync Hero Visuals & Boarding Card between Rail and Flight
+    let currentHeroMode = 'rail';
+    function applyHeroModeUI(mode) {
+      if (currentHeroMode === mode) return;
+      currentHeroMode = mode;
+
+      const railLayer = document.getElementById('heroLayerRail');
+      const flightLayer = document.getElementById('heroLayerFlight');
+      const pillRail = document.getElementById('pillRail');
+      const pillFlight = document.getElementById('pillFlight');
+      const chapterTag = document.getElementById('heroChapterTag');
+      const title = document.getElementById('heroTitle');
+      const subtitle = document.getElementById('heroSubtitle');
+      const stageInd = document.getElementById('heroStageIndicator');
 
       const badge = document.getElementById('cardServiceBadge');
       const fromCity = document.getElementById('cardFromCity');
@@ -356,10 +530,16 @@
       const oldStatus = document.getElementById('cardOldStatus');
 
       if (mode === 'flight') {
-        railImg.style.opacity = '0';
-        flightImg.style.opacity = '1';
-        btnFlight.className = 'px-3 py-1 rounded-full text-[11px] font-display font-bold uppercase tracking-wider bg-gold text-forest transition';
-        btnRail.className = 'px-3 py-1 rounded-full text-[11px] font-display font-bold uppercase tracking-wider text-slate-300 hover:text-white transition';
+        gsap.to(railLayer, { opacity: 0, duration: 0.65, ease: 'power2.out' });
+        gsap.to(flightLayer, { opacity: 1, duration: 0.65, ease: 'power2.out' });
+
+        pillFlight.className = 'px-3 py-1 rounded-full text-[11px] font-display font-bold uppercase tracking-wider bg-gold text-forest transition';
+        pillRail.className = 'px-3 py-1 rounded-full text-[11px] font-display font-bold uppercase tracking-wider text-slate-300 hover:text-white transition';
+
+        chapterTag.innerHTML = '<span class="w-7 h-[2px] bg-gold"></span> Chapter 01 // Flight Concierge';
+        title.innerHTML = 'Fly Smart.<br /><span class="text-transparent bg-clip-text bg-gradient-to-r from-gold via-amber-200 to-mintBright">All-Inclusive Fares.</span>';
+        subtitle.innerHTML = 'Domestic or international routes — <strong class="text-white">TripMint</strong> compares live airline inventories and delivers confirmed e-tickets directly on WhatsApp.';
+        stageInd.textContent = '02 / 02 Flights';
 
         badge.textContent = 'DIRECT FLIGHT';
         fromCity.textContent = 'CHENNAI';
@@ -371,10 +551,16 @@
         serviceName.textContent = 'IndiGo / Air India';
         oldStatus.textContent = 'SURGE FARE';
       } else {
-        railImg.style.opacity = '1';
-        flightImg.style.opacity = '0';
-        btnRail.className = 'px-3 py-1 rounded-full text-[11px] font-display font-bold uppercase tracking-wider bg-mintBright text-forest transition';
-        btnFlight.className = 'px-3 py-1 rounded-full text-[11px] font-display font-bold uppercase tracking-wider text-slate-300 hover:text-white transition';
+        gsap.to(railLayer, { opacity: 1, duration: 0.65, ease: 'power2.out' });
+        gsap.to(flightLayer, { opacity: 0, duration: 0.65, ease: 'power2.out' });
+
+        pillRail.className = 'px-3 py-1 rounded-full text-[11px] font-display font-bold uppercase tracking-wider bg-mintBright text-forest transition';
+        pillFlight.className = 'px-3 py-1 rounded-full text-[11px] font-display font-bold uppercase tracking-wider text-slate-300 hover:text-white transition';
+
+        chapterTag.innerHTML = '<span class="w-7 h-[2px] bg-gold"></span> Chapter 01 // Rail &amp; Tatkal Desk';
+        title.innerHTML = 'Confirmed Journeys.<br /><span class="text-transparent bg-clip-text bg-gradient-to-r from-mintBright via-emerald-300 to-gold">Zero Portal Stress.</span>';
+        subtitle.innerHTML = 'Skip IRCTC server timeouts and waitlist guesswork. Message <strong class="text-white">TripMint</strong> on WhatsApp — our dedicated booking desk secures your confirmed train, Tatkal, or flight ticket.';
+        stageInd.textContent = '01 / 02 Rail';
 
         badge.textContent = 'TATKAL PRIORITY';
         fromCity.textContent = 'CHENNAI';
@@ -388,7 +574,60 @@
       }
     }
 
-    // Top Scroll Progress Bar
+    function switchHeroMode(mode) {
+      applyHeroModeUI(mode);
+    }
+
+    // 5. Porsche Motorsport Style Scroll-Pinned Hero Animation
+    // Scroll down smoothly zooms out the full-bleed photography, floats the boarding card with 3D parallax,
+    // and crossfades from Rail & Tatkal into Domestic & International Flights!
+    ScrollTrigger.create({
+      trigger: '#chapter-01',
+      start: 'top top',
+      end: '+=160%',
+      pin: '#heroPinStage',
+      scrub: 0.6,
+      onUpdate: (self) => {
+        const p = self.progress; // 0 -> 1
+        const header = document.getElementById('mainHeader');
+        const logo = document.getElementById('headerLogo');
+        const railLayer = document.getElementById('heroLayerRail');
+        const flightLayer = document.getElementById('heroLayerFlight');
+        const ticketCard = document.getElementById('heroTicketWidget');
+        const stageBar = document.getElementById('heroStageBar');
+
+        // Header shrink & backdrop activation on scroll
+        if (p > 0.04) {
+          header.classList.add('header-scrolled');
+          header.style.height = '4.5rem';
+          logo.style.height = '2.5rem';
+        } else {
+          header.classList.remove('header-scrolled');
+          header.style.height = '';
+          logo.style.height = '';
+        }
+
+        // Smooth scale zoom-out & depth parallax on hero images
+        const imgScale = 1.14 - p * 0.12;
+        railLayer.style.transform = `scale(${imgScale}) translate3d(0, ${-p * 24}px, 0)`;
+        flightLayer.style.transform = `scale(${imgScale}) translate3d(0, ${-p * 24}px, 0)`;
+
+        // Subtle vertical parallax lift on Boarding Pass Card
+        ticketCard.style.transform = `translate3d(0, ${-p * 28}px, 0)`;
+
+        // Stage progress bar
+        stageBar.style.width = `${Math.max(15, p * 100)}%`;
+
+        // Auto-transition from Rail & Tatkal (0..0.48) to Flights (0.48..1.0) on scroll
+        if (p >= 0.48 && currentHeroMode !== 'flight') {
+          applyHeroModeUI('flight');
+        } else if (p < 0.48 && currentHeroMode !== 'rail') {
+          applyHeroModeUI('rail');
+        }
+      }
+    });
+
+    // Global Top Scroll Progress Bar
     window.addEventListener('scroll', () => {
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
