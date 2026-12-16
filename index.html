@@ -179,6 +179,14 @@
           class="px-3.5 py-1.5 rounded-full text-slate-300 hover:text-white transition">
           Recommends
         </a>
+        <a href="#chapter-03"
+          class="px-3.5 py-1.5 rounded-full text-slate-300 hover:text-white transition">
+          How It Works
+        </a>
+        <a href="#chapter-04"
+          class="px-3.5 py-1.5 rounded-full text-slate-300 hover:text-white transition">
+          Verified &amp; FAQ
+        </a>
       </nav>
 
       <!-- TOP-RIGHT: Compact WhatsApp Desk Pill -->
@@ -671,8 +679,431 @@
 
       </div>
     </section>
-    <div id="chapter-03"></div>
-    <div id="chapter-04"></div>
+        <!-- ========================================================= -->
+    <!-- CHAPTER 03: HOW IT WORKS & INTERACTIVE BOARDING PASS      -->
+    <!-- ========================================================= -->
+    <section id="chapter-03" class="relative bg-[#071912] border-t border-white/10 py-24 sm:py-32 px-4 sm:px-8 lg:px-12 overflow-hidden">
+      <div class="absolute inset-0 porsche-bay-grid pointer-events-none"></div>
+      <div class="absolute bottom-12 left-0 w-[480px] h-[480px] rounded-full bg-gold/5 blur-[140px] pointer-events-none"></div>
+
+      <div class="max-w-[1480px] mx-auto relative z-10">
+        <!-- Chapter Header -->
+        <div class="ch3-reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+          <div>
+            <span class="inline-flex items-center gap-2.5 text-xs font-display font-bold uppercase tracking-[0.24em] text-gold mb-3">
+              <span class="w-7 h-[2px] bg-gold"></span>
+              Chapter 03 // Effortless Dispatch
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.08] tracking-tight text-white">
+              Three Messages.<br />
+              <span class="text-slate-400 font-semibold">Confirmed Ticket in Your Chat.</span>
+            </h2>
+          </div>
+
+          <p class="text-slate-300 text-sm sm:text-base max-w-md leading-relaxed">
+            No app installs, account logins, or CAPTCHA races. Fill your journey pass below or ping our desk directly on WhatsApp.
+          </p>
+        </div>
+
+        <!-- 3-Step Connected Process Cards -->
+        <div class="grid md:grid-cols-3 gap-6 mb-16">
+          <!-- Step 01 -->
+          <div class="ch3-reveal rounded-3xl p-7 bg-[#0B1F16] border border-white/10 hover:border-mintBright/40 transition relative">
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-display font-extrabold text-xs uppercase tracking-[0.2em] text-mintBright bg-mint/15 border border-mintBright/30 px-3 py-1 rounded-full">
+                Step 01
+              </span>
+              <i class="ph ph-chat-teardrop-text text-2xl text-gold"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white mb-2.5">Share Route &amp; Passenger Info</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Send your origin, destination, travel date, and passenger details on WhatsApp. For Tatkal, share details at least <strong class="text-white">1 hour prior</strong> to window opening.
+            </p>
+          </div>
+
+          <!-- Step 02 -->
+          <div class="ch3-reveal rounded-3xl p-7 bg-[#0B1F16] border border-white/10 hover:border-mintBright/40 transition relative">
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-display font-extrabold text-xs uppercase tracking-[0.2em] text-mintBright bg-mint/15 border border-mintBright/30 px-3 py-1 rounded-full">
+                Step 02
+              </span>
+              <i class="ph ph-currency-inr text-2xl text-gold"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white mb-2.5">Approve All-Inclusive Quote</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Our human booking desk verifies live seat/berth availability (~10 mins avg response) and shares a transparent, upfront total with zero hidden checkout surprises.
+            </p>
+          </div>
+
+          <!-- Step 03 -->
+          <div class="ch3-reveal rounded-3xl p-7 bg-[#0B1F16] border border-white/10 hover:border-mintBright/40 transition relative">
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-display font-extrabold text-xs uppercase tracking-[0.2em] text-mintBright bg-mint/15 border border-mintBright/30 px-3 py-1 rounded-full">
+                Step 03
+              </span>
+              <i class="ph ph-ticket text-2xl text-gold"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white mb-2.5">Receive Confirmed E-Ticket</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Once confirmed, your official IRCTC or airline e-ticket PDF and live PNR status arrive straight in your WhatsApp chat—ready for boarding.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Boarding Pass Quote Generator -->
+        <div class="ch3-reveal rounded-[2rem] p-6 sm:p-10 lg:p-12 bg-gradient-to-br from-[#0D271C] via-[#0A1E15] to-[#06140E] border border-mintBright/30 shadow-[0_28px_80px_rgba(0,0,0,0.65)]">
+          <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+            <!-- Left: Form Inputs -->
+            <div class="lg:col-span-7">
+              <div class="flex flex-wrap items-center gap-3 mb-4">
+                <span class="text-[11px] font-display font-bold uppercase tracking-[0.22em] text-gold">
+                  Instant Boarding Pass Builder
+                </span>
+                <span class="text-xs text-slate-400">• Pre-fills your WhatsApp request</span>
+              </div>
+              <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white mb-6">
+                Build Your Ticket Request
+              </h3>
+
+              <form id="boardingPassForm" onsubmit="sendBoardingPassWhatsApp(event)" class="space-y-4">
+                <!-- Mode Selector -->
+                <div class="grid grid-cols-2 gap-3">
+                  <button type="button" id="bpModeTrain" onclick="setBpMode('Train / Tatkal')"
+                    class="py-3 px-4 rounded-xl font-display font-bold text-xs uppercase tracking-wider bg-mint text-white border border-mintBright transition flex items-center justify-center gap-2">
+                    <i class="ph ph-train text-base"></i> Train / Tatkal
+                  </button>
+                  <button type="button" id="bpModeFlight" onclick="setBpMode('Flight')"
+                    class="py-3 px-4 rounded-xl font-display font-bold text-xs uppercase tracking-wider bg-black/40 text-slate-300 border border-white/15 hover:border-gold transition flex items-center justify-center gap-2">
+                    <i class="ph ph-airplane-in-flight text-base"></i> Flight
+                  </button>
+                </div>
+
+                <!-- From & To -->
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="bpFrom" class="block text-[11px] font-display font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+                      From City / Station
+                    </label>
+                    <input id="bpFrom" type="text" required placeholder="e.g., Chennai Egmore (MS)" value="Chennai Egmore (MS)"
+                      oninput="updatePassPreview()"
+                      class="w-full rounded-xl bg-black/45 border border-white/15 focus:border-mintBright focus:outline-none px-4 py-3 text-sm text-white placeholder-slate-500" />
+                  </div>
+                  <div>
+                    <label for="bpTo" class="block text-[11px] font-display font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+                      To City / Station
+                    </label>
+                    <input id="bpTo" type="text" required placeholder="e.g., Madurai Jn (MDU)" value="Madurai Jn (MDU)"
+                      oninput="updatePassPreview()"
+                      class="w-full rounded-xl bg-black/45 border border-white/15 focus:border-mintBright focus:outline-none px-4 py-3 text-sm text-white placeholder-slate-500" />
+                  </div>
+                </div>
+
+                <!-- Date & Passengers -->
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="bpDate" class="block text-[11px] font-display font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+                      Travel Date
+                    </label>
+                    <input id="bpDate" type="date" required
+                      onchange="updatePassPreview()"
+                      class="w-full rounded-xl bg-black/45 border border-white/15 focus:border-mintBright focus:outline-none px-4 py-3 text-sm text-white" />
+                  </div>
+                  <div>
+                    <label for="bpPassengers" class="block text-[11px] font-display font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+                      Passengers &amp; Class
+                    </label>
+                    <input id="bpPassengers" type="text" required placeholder="e.g., 2 Adults • 3A / CC" value="2 Adults • AC Chair Car / 3A"
+                      oninput="updatePassPreview()"
+                      class="w-full rounded-xl bg-black/45 border border-white/15 focus:border-mintBright focus:outline-none px-4 py-3 text-sm text-white placeholder-slate-500" />
+                  </div>
+                </div>
+
+                <button type="submit"
+                  class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-gold hover:bg-yellow-300 text-forest font-display font-extrabold text-xs sm:text-sm uppercase tracking-[0.15em] px-8 py-4 rounded-full transition transform hover:scale-[1.02] shadow-xl mt-2">
+                  <span>Send Request on WhatsApp</span>
+                  <i class="ph ph-whatsapp-logo text-lg"></i>
+                </button>
+              </form>
+            </div>
+
+            <!-- Right: Live Digital Boarding Pass Preview -->
+            <div class="lg:col-span-5">
+              <div class="rounded-3xl bg-[#05100B] border border-white/15 overflow-hidden shadow-2xl">
+                <!-- Pass Top Strip -->
+                <div class="bg-mint/20 border-b border-mintBright/30 px-6 py-4 flex items-center justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <img src="./tripmint-logo.png" alt="TripMint" class="h-6 w-auto tm-logo-img" />
+                    <span class="text-[10px] font-display font-bold uppercase tracking-widest text-mintBright">
+                      Priority Dispatch Pass
+                    </span>
+                  </div>
+                  <span id="previewModeBadge" class="text-[10px] font-display font-bold uppercase tracking-wider bg-gold text-forest px-2.5 py-0.5 rounded-full">
+                    Train / Tatkal
+                  </span>
+                </div>
+
+                <!-- Pass Route Body -->
+                <div class="p-6 space-y-5">
+                  <div>
+                    <p class="text-[10px] font-display uppercase tracking-widest text-slate-400">Origin</p>
+                    <p id="previewFrom" class="font-display font-extrabold text-xl text-white truncate">Chennai Egmore (MS)</p>
+                  </div>
+
+                  <div class="flex items-center gap-3 text-mintBright">
+                    <div class="h-[1px] flex-1 bg-white/15"></div>
+                    <i id="previewModeIcon" class="ph ph-train text-lg"></i>
+                    <div class="h-[1px] flex-1 bg-white/15"></div>
+                  </div>
+
+                  <div>
+                    <p class="text-[10px] font-display uppercase tracking-widest text-slate-400">Destination</p>
+                    <p id="previewTo" class="font-display font-extrabold text-xl text-white truncate">Madurai Jn (MDU)</p>
+                  </div>
+
+                  <div class="pt-4 border-t border-dashed border-white/15 grid grid-cols-2 gap-4 text-xs">
+                    <div>
+                      <span class="text-slate-400 block text-[10px] uppercase tracking-wider">Date</span>
+                      <span id="previewDate" class="font-display font-bold text-white mt-0.5 block">Upcoming Departure</span>
+                    </div>
+                    <div>
+                      <span class="text-slate-400 block text-[10px] uppercase tracking-wider">Travelers</span>
+                      <span id="previewPax" class="font-display font-bold text-white mt-0.5 block truncate">2 Adults • AC Chair Car / 3A</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Pass Footer -->
+                <div class="bg-black/45 px-6 py-3.5 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-300">
+                  <span>Desk: +91 9087996351</span>
+                  <span class="text-mintBright font-semibold">~10 Min Reply</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CHAPTER 04: VERIFIED CONFIRMED TICKETS, FAQS & FOOTER     -->
+    <!-- ========================================================= -->
+    <section id="chapter-04" class="relative bg-[#06140E] border-t border-white/10 pt-24 sm:pt-32 pb-12 px-4 sm:px-8 lg:px-12 overflow-hidden">
+      <div class="absolute inset-0 porsche-bay-grid pointer-events-none"></div>
+
+      <div class="max-w-[1480px] mx-auto relative z-10">
+
+        <!-- PART A: REAL CONFIRMED BOOKING PROOF (FROM ACTUAL PASSENGER DISPATCHES) -->
+        <div class="mb-24">
+          <div class="ch4-reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+            <div>
+              <span class="inline-flex items-center gap-2.5 text-xs font-display font-bold uppercase tracking-[0.24em] text-mintBright mb-3">
+                <span class="w-7 h-[2px] bg-mintBright"></span>
+                Chapter 04 // Verified Confirmations
+              </span>
+              <h2 class="font-display font-extrabold text-3xl sm:text-5xl leading-[1.08] tracking-tight text-white">
+                Real Routes.<br />
+                <span class="text-slate-400 font-semibold">Confirmed Berths Delivered on WhatsApp.</span>
+              </h2>
+            </div>
+
+            <div class="flex flex-wrap gap-3">
+              <div class="px-4 py-2.5 rounded-2xl bg-[#0B1F16] border border-white/10">
+                <p class="font-display font-extrabold text-lg text-gold">~10 Mins</p>
+                <p class="text-[11px] text-slate-400">Avg. Desk Response</p>
+              </div>
+              <div class="px-4 py-2.5 rounded-2xl bg-[#0B1F16] border border-white/10">
+                <p class="font-display font-extrabold text-lg text-mintBright">8 AM – 10 PM</p>
+                <p class="text-[11px] text-slate-400">Daily Concierge Desk</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Authentic Confirmed Ticket Slip Cards (Privacy-Masked PNRs from Real Bookings) -->
+          <div class="grid md:grid-cols-3 gap-6">
+            <!-- Confirmed Slip 1: 12676 Kovai SF Exp -->
+            <div class="ch4-reveal rounded-3xl p-6 bg-[#0B1F16] border border-white/12 hover:border-mintBright/40 transition flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
+                  <div>
+                    <span class="text-[10px] font-display font-bold uppercase tracking-widest text-slate-400">Express Rail</span>
+                    <h3 class="font-display font-extrabold text-lg text-white">12676 Kovai SF Exp</h3>
+                  </div>
+                  <span class="inline-flex items-center gap-1 text-xs font-display font-bold text-mintBright bg-mint/20 border border-mintBright/35 px-3 py-1 rounded-full">
+                    <i class="ph ph-check-circle"></i> Confirmed
+                  </span>
+                </div>
+
+                <div class="flex items-center justify-between text-sm mb-4">
+                  <div>
+                    <p class="font-display font-bold text-white">MAP • Morappur</p>
+                    <p class="text-xs text-slate-400">18:30 • PF 2</p>
+                  </div>
+                  <span class="text-xs text-slate-400 px-2">4h 15m</span>
+                  <div class="text-right">
+                    <p class="font-display font-bold text-white">MAS • Chennai Ctl</p>
+                    <p class="text-xs text-slate-400">22:45 • PF 7</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-dashed border-white/15 flex items-center justify-between text-xs">
+                <span class="text-slate-300">AC Chair Car • 2 Pax (Window + Aisle)</span>
+                <span class="font-mono text-slate-400">PNR 700850XXXX</span>
+              </div>
+            </div>
+
+            <!-- Confirmed Slip 2: 12637 Pandian SF Exp -->
+            <div class="ch4-reveal rounded-3xl p-6 bg-[#0B1F16] border border-white/12 hover:border-mintBright/40 transition flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
+                  <div>
+                    <span class="text-[10px] font-display font-bold uppercase tracking-widest text-slate-400">Overnight Express</span>
+                    <h3 class="font-display font-extrabold text-lg text-white">12637 Pandian SF Exp</h3>
+                  </div>
+                  <span class="inline-flex items-center gap-1 text-xs font-display font-bold text-mintBright bg-mint/20 border border-mintBright/35 px-3 py-1 rounded-full">
+                    <i class="ph ph-check-circle"></i> Confirmed
+                  </span>
+                </div>
+
+                <div class="flex items-center justify-between text-sm mb-4">
+                  <div>
+                    <p class="font-display font-bold text-white">MS • Chennai Egmore</p>
+                    <p class="text-xs text-slate-400">21:40 • PF 4</p>
+                  </div>
+                  <span class="text-xs text-slate-400 px-2">7h 45m</span>
+                  <div class="text-right">
+                    <p class="font-display font-bold text-white">MDU • Madurai Jn</p>
+                    <p class="text-xs text-slate-400">05:25 • PF 1</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-dashed border-white/15 flex items-center justify-between text-xs">
+                <span class="text-slate-300">Sleeper Class • Lower Berth</span>
+                <span class="font-mono text-slate-400">PNR 414886XXXX</span>
+              </div>
+            </div>
+
+            <!-- Confirmed Slip 3: 12606 Pallavan SF Exp -->
+            <div class="ch4-reveal rounded-3xl p-6 bg-[#0B1F16] border border-white/12 hover:border-mintBright/40 transition flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
+                  <div>
+                    <span class="text-[10px] font-display font-bold uppercase tracking-widest text-slate-400">Day Intercity</span>
+                    <h3 class="font-display font-extrabold text-lg text-white">12606 Pallavan SF Exp</h3>
+                  </div>
+                  <span class="inline-flex items-center gap-1 text-xs font-display font-bold text-mintBright bg-mint/20 border border-mintBright/35 px-3 py-1 rounded-full">
+                    <i class="ph ph-check-circle"></i> Confirmed
+                  </span>
+                </div>
+
+                <div class="flex items-center justify-between text-sm mb-4">
+                  <div>
+                    <p class="font-display font-bold text-white">TPJ • Tiruchchirapali</p>
+                    <p class="text-xs text-slate-400">06:55 • PF 6</p>
+                  </div>
+                  <span class="text-xs text-slate-400 px-2">5h 20m</span>
+                  <div class="text-right">
+                    <p class="font-display font-bold text-white">MS • Chennai Egmore</p>
+                    <p class="text-xs text-slate-400">12:15 • PF 4</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-dashed border-white/15 flex items-center justify-between text-xs">
+                <span class="text-slate-300">Reserved Sitting • D6, 30 Window</span>
+                <span class="font-mono text-slate-400">PNR 100934XXXX</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PART B: BOOKING GUIDELINES & FAQS -->
+        <div class="ch4-reveal mb-24 grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5">
+            <span class="inline-flex items-center gap-2 text-xs font-display font-bold uppercase tracking-[0.22em] text-gold mb-3">
+              <span class="w-6 h-[2px] bg-gold"></span>
+              Guidelines &amp; FAQ
+            </span>
+            <h3 class="font-display font-extrabold text-3xl text-white mb-4">
+              Clear Policies.<br />Zero Surprises.
+            </h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-6">
+              Everything you need to know about Tatkal cut-off timings, upfront quotes, and cancellations before messaging our desk.
+            </p>
+            <a href="https://wa.me/919087996351?text=Hi%20TripMint!%20I%20have%20a%20question%20about%20ticket%20booking."
+              target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-display font-bold uppercase tracking-wider text-white transition">
+              <span>Ask a Question on WhatsApp</span>
+              <i class="ph ph-arrow-up-right text-gold"></i>
+            </a>
+          </div>
+
+          <div class="lg:col-span-7 space-y-3.5">
+            <details open class="group rounded-2xl bg-[#0B1F16] border border-white/10 p-5">
+              <summary class="flex items-center justify-between cursor-pointer font-display font-bold text-base text-white list-none">
+                <span>When should I send passenger details for Tatkal bookings?</span>
+                <i class="ph ph-caret-down text-gold group-open:rotate-180 transition-transform"></i>
+              </summary>
+              <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+                Please share passenger names, ages, gender, and berth preferences at least <strong class="text-white">1 hour prior</strong> to the Tatkal booking window opening (by 9:00 AM for AC classes and 10:00 AM for Sleeper/Non-AC).
+              </p>
+            </details>
+
+            <details class="group rounded-2xl bg-[#0B1F16] border border-white/10 p-5">
+              <summary class="flex items-center justify-between cursor-pointer font-display font-bold text-base text-white list-none">
+                <span>Are there any hidden charges or extra cancellation fees?</span>
+                <i class="ph ph-caret-down text-gold group-open:rotate-180 transition-transform"></i>
+              </summary>
+              <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+                No. You receive a single all-inclusive fare quote on WhatsApp before payment. If you need to cancel a booked ticket, only standard IRCTC or airline cancellation rules apply—TripMint adds zero extra cancellation penalties.
+              </p>
+            </details>
+
+            <details class="group rounded-2xl bg-[#0B1F16] border border-white/10 p-5">
+              <summary class="flex items-center justify-between cursor-pointer font-display font-bold text-base text-white list-none">
+                <span>What are TripMint’s operating hours?</span>
+                <i class="ph ph-caret-down text-gold group-open:rotate-180 transition-transform"></i>
+              </summary>
+              <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+                Our WhatsApp booking concierge is active daily from <strong class="text-white">8:00 AM to 10:00 PM IST</strong> (Monday – Sunday) for train reservations, Tatkal requests, and domestic/international flights.
+              </p>
+            </details>
+          </div>
+        </div>
+
+        <!-- PART C: EDITORIAL FOOTER -->
+        <footer class="pt-12 border-t border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+            <img src="./tripmint-logo.png" alt="TripMint" class="h-10 w-auto tm-logo-img" />
+            <div class="text-xs text-slate-400">
+              <p class="text-white font-display font-bold">TripMint Travel Concierge</p>
+              <p>Confirmed Train, Tatkal &amp; Flight Bookings via WhatsApp • 8:00 AM – 10:00 PM IST</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-5 text-xs text-slate-300">
+            <a href="https://wa.me/919087996351" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition flex items-center gap-1.5">
+              <i class="ph ph-whatsapp-logo text-mintBright text-base"></i> +91 9087996351
+            </a>
+            <a href="mailto:tripmint.bookings@gmail.com" class="hover:text-gold transition flex items-center gap-1.5">
+              <i class="ph ph-envelope-simple text-gold text-base"></i> tripmint.bookings@gmail.com
+            </a>
+            <a href="https://instagram.com/tripmint.in" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition flex items-center gap-1.5">
+              <i class="ph ph-instagram-logo text-mintBright text-base"></i> @tripmint.in
+            </a>
+          </div>
+        </footer>
+
+        <div class="mt-8 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500">
+          <p>© 2026 TripMint (tripmint.in). All rights reserved.</p>
+          <p>Travel Smart. Travel Easy.</p>
+        </div>
+
+      </div>
+    </section>
   </main>
 
   <script>
@@ -847,6 +1278,85 @@
           }
         }
       });
+    });
+
+        // Interactive Boarding Pass Builder & Live Preview
+    let selectedBpMode = 'Train / Tatkal';
+    function setBpMode(mode) {
+      selectedBpMode = mode;
+      const btnTrain = document.getElementById('bpModeTrain');
+      const btnFlight = document.getElementById('bpModeFlight');
+      const badge = document.getElementById('previewModeBadge');
+      const icon = document.getElementById('previewModeIcon');
+
+      if (mode === 'Flight') {
+        btnFlight.className = 'py-3 px-4 rounded-xl font-display font-bold text-xs uppercase tracking-wider bg-gold text-forest border border-gold transition flex items-center justify-center gap-2';
+        btnTrain.className = 'py-3 px-4 rounded-xl font-display font-bold text-xs uppercase tracking-wider bg-black/40 text-slate-300 border border-white/15 hover:border-mintBright transition flex items-center justify-center gap-2';
+        icon.className = 'ph ph-airplane-in-flight text-lg';
+      } else {
+        btnTrain.className = 'py-3 px-4 rounded-xl font-display font-bold text-xs uppercase tracking-wider bg-mint text-white border border-mintBright transition flex items-center justify-center gap-2';
+        btnFlight.className = 'py-3 px-4 rounded-xl font-display font-bold text-xs uppercase tracking-wider bg-black/40 text-slate-300 border border-white/15 hover:border-gold transition flex items-center justify-center gap-2';
+        icon.className = 'ph ph-train text-lg';
+      }
+      badge.textContent = mode;
+    }
+
+    function updatePassPreview() {
+      const fromVal = document.getElementById('bpFrom').value.trim() || 'Origin Station / City';
+      const toVal = document.getElementById('bpTo').value.trim() || 'Destination Station / City';
+      const dateVal = document.getElementById('bpDate').value;
+      const paxVal = document.getElementById('bpPassengers').value.trim() || '1 Adult';
+
+      document.getElementById('previewFrom').textContent = fromVal;
+      document.getElementById('previewTo').textContent = toVal;
+      document.getElementById('previewPax').textContent = paxVal;
+      if (dateVal) {
+        const formatted = new Date(dateVal + 'T00:00:00').toLocaleDateString('en-IN', {
+          day: '2-digit', month: 'short', year: 'numeric'
+        });
+        document.getElementById('previewDate').textContent = formatted;
+      }
+    }
+
+    // Set default date to tomorrow
+    (function initDefaultDate() {
+      const dateInput = document.getElementById('bpDate');
+      if (dateInput) {
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        dateInput.value = tomorrow.toISOString().split('T')[0];
+        updatePassPreview();
+      }
+    })();
+
+    function sendBoardingPassWhatsApp(e) {
+      e.preventDefault();
+      const fromVal = document.getElementById('bpFrom').value.trim();
+      const toVal = document.getElementById('bpTo').value.trim();
+      const dateText = document.getElementById('previewDate').textContent;
+      const paxVal = document.getElementById('bpPassengers').value.trim();
+
+      const msg = `Hi TripMint! I'd like to check confirmed availability & an all-inclusive quote:\n• Mode: ${selectedBpMode}\n• From: ${fromVal}\n• To: ${toVal}\n• Date: ${dateText}\n• Travelers: ${paxVal}`;
+      const waUrl = `https://wa.me/919087996351?text=${encodeURIComponent(msg)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    // Chapter 03 & 04 Reveal Animations
+    gsap.utils.toArray('.ch3-reveal, .ch4-reveal').forEach((el) => {
+      gsap.fromTo(el,
+        { y: 24, opacity: 0.94 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.75,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 92%',
+            once: true
+          }
+        }
+      );
     });
 
     // Global Scroll Progress Line
