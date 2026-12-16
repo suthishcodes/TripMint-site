@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8" />
@@ -8,6 +8,12 @@
   <meta name="description"
     content="TripMint. From booking to boarding — confirmed train, Tatkal, and flight tickets effortlessly via WhatsApp. Travel Smart. Travel Easy." />
   <link rel="icon" type="image/png" href="./tripmint-logo.png" />
+
+  <!-- Preload Crisp Hero Visuals -->
+  <link rel="preload" as="image" href="./hero-horizon.webp" type="image/webp" />
+  <link rel="preload" as="image" href="./hero-rail.webp" type="image/webp" />
+  <link rel="preload" as="image" href="./hero-flight.webp" type="image/webp" />
+  <link rel="preload" as="image" href="./hero-corridor.webp" type="image/webp" />
 
   <!-- Google Fonts: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -49,6 +55,10 @@
   <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
 
   <style>
+    html.lenis, html.lenis body { height: auto; }
+    .lenis.lenis-smooth { scroll-behavior: auto !important; }
+    .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+
     body {
       background-color: #06140E;
       color: #FFFFFF;
@@ -60,15 +70,22 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
-    /* Porsche Motorsport Architectural Pit-Bay Vertical Lines */
+    .crisp-hero-img {
+      image-rendering: -webkit-optimize-contrast;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transform: translateZ(0);
+    }
+
+    /* Porsche Motorsport Pit-Bay Architectural Grid Lines */
     .porsche-bay-grid {
       background-image: linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
       background-size: 25% 100%;
     }
 
-    /* Top Center Floating Pill Nav (Exact Porsche Motorsport Reference) */
+    /* Top Center Floating Glass Pill Nav (Porsche Motorsport Reference) */
     .porsche-pill-nav {
-      background: rgba(10, 26, 19, 0.72);
+      background: rgba(8, 22, 16, 0.78);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(255, 255, 255, 0.14);
@@ -81,27 +98,27 @@
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Hotspot Pulse Ring (Porsche "Select area" interactive feel) */
+    /* Hotspot Pulse Ring for Center "Select route" */
     @keyframes hotspotRipple {
-      0% { transform: scale(0.95); opacity: 0.75; }
-      70% { transform: scale(1.45); opacity: 0; }
-      100% { transform: scale(1.45); opacity: 0; }
+      0% { transform: scale(0.95); opacity: 0.8; }
+      70% { transform: scale(1.5); opacity: 0; }
+      100% { transform: scale(1.5); opacity: 0; }
     }
     .hotspot-ring::after {
       content: '';
       position: absolute;
       inset: -6px;
       border-radius: 9999px;
-      border: 1px solid rgba(250, 204, 21, 0.65);
+      border: 1px solid rgba(250, 204, 21, 0.7);
       animation: hotspotRipple 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
     }
 
-    /* Bottom-Right Corner Thumbnail Switcher Card */
+    /* Bottom-Right Camera Angle Switcher Card */
     .corner-thumb-card {
       background: rgba(6, 20, 14, 0.85);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
     }
@@ -110,7 +127,6 @@
       border-color: #FACC15;
     }
 
-    /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: #06140E; }
     ::-webkit-scrollbar-thumb { background: #16A34A; border-radius: 999px; }
@@ -125,45 +141,45 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- EXACT PORSCHE MOTORSPORT TOP NAVIGATION BAR               -->
-  <!-- Top-Left Brand | Top-Center Floating Pill | Top-Right Desk -->
+  <!-- PORSCHE MOTORSPORT TOP NAVIGATION BAR                     -->
+  <!-- Top-Left Logo | Top-Center Floating Pill | Top-Right Desk -->
   <!-- ========================================================= -->
   <header class="fixed top-0 left-0 right-0 z-50 pt-4 sm:pt-6 px-4 sm:px-8 lg:px-12 pointer-events-none">
     <div class="max-w-[1480px] mx-auto flex items-center justify-between gap-4">
 
-      <!-- TOP-LEFT: Official TripMint Brand Logo -->
+      <!-- TOP-LEFT: Official TripMint Logo -->
       <a href="#chapter-01" aria-label="TripMint Home"
         class="pointer-events-auto inline-flex items-center gap-3 group">
         <img src="./tripmint-logo.png" alt="TripMint — Travel Smart. Travel Easy."
           class="h-10 sm:h-12 w-auto tm-logo-img group-hover:scale-105" />
       </a>
 
-      <!-- TOP-CENTER: Floating Glass Pill Menu (Matches "Series Cars Teams Events Journal") -->
+      <!-- TOP-CENTER: Floating Glass Pill Menu -->
       <nav aria-label="Primary Travel Sections"
         class="pointer-events-auto hidden md:flex items-center gap-1 porsche-pill-nav px-2.5 py-1.5 rounded-full text-xs font-display font-semibold tracking-wide">
-        <a href="#chapter-01" onclick="setStageMode('rail')" id="navRail"
-          class="px-3.5 py-1.5 rounded-full bg-white/12 text-white transition">
-          Trains &amp; Tatkal
-        </a>
-        <a href="#chapter-01" onclick="setStageMode('flight')" id="navFlight"
+        <button type="button" onclick="setCameraView(0)" id="navAngle0"
+          class="px-3.5 py-1.5 rounded-full bg-white/15 text-white transition">
+          Overview
+        </button>
+        <button type="button" onclick="setCameraView(1)" id="navAngle1"
+          class="px-3.5 py-1.5 rounded-full text-slate-300 hover:text-white transition">
+          Vande Bharat
+        </button>
+        <button type="button" onclick="setCameraView(2)" id="navAngle2"
+          class="px-3.5 py-1.5 rounded-full text-slate-300 hover:text-white transition">
+          Express &amp; Tatkal
+        </button>
+        <button type="button" onclick="setCameraView(3)" id="navAngle3"
           class="px-3.5 py-1.5 rounded-full text-slate-300 hover:text-white transition">
           Flights
-        </a>
+        </button>
         <a href="#chapter-02"
           class="px-3.5 py-1.5 rounded-full text-slate-300 hover:text-white transition">
           Recommends
         </a>
-        <a href="#chapter-03"
-          class="px-3.5 py-1.5 rounded-full text-slate-300 hover:text-white transition">
-          How It Works
-        </a>
-        <a href="#chapter-04"
-          class="px-3.5 py-1.5 rounded-full text-slate-300 hover:text-white transition">
-          Guidelines
-        </a>
       </nav>
 
-      <!-- TOP-RIGHT: Compact Desk / WhatsApp Action Pill (Matches "INT" Globe Pill) -->
+      <!-- TOP-RIGHT: Compact WhatsApp Desk Pill -->
       <div class="pointer-events-auto flex items-center gap-2.5">
         <a href="https://wa.me/919087996351?text=Hi%20TripMint!%20I%20would%20like%20to%20book%20a%20confirmed%20ticket."
           target="_blank" rel="noopener noreferrer"
@@ -179,59 +195,68 @@
 
   <main>
     <!-- ========================================================= -->
-    <!-- CHAPTER 01: PORSCHE PIT-LANE STYLE INTERACTIVE HERO STAGE -->
-    <!-- Full-Bleed Camera Push-In + Interactive "Select Route" +  -->
-    <!-- Bottom-Left Editorial Statement + Bottom-Right Switcher   -->
+    <!-- CHAPTER 01: PORSCHE 4-ANGLE SCROLL-DRIVEN HERO STAGE      -->
+    <!-- Uses User's Uploaded Vande Bharat, Corridor & Flight Pics -->
     <!-- ========================================================= -->
     <section id="chapter-01" class="relative bg-forest">
       <div id="heroStage" class="relative h-[100dvh] w-full overflow-hidden select-none">
 
-        <!-- 1. FULL-BLEED CAMERA PERSPECTIVE LAYERS (Scroll Push-In & Angle Shift) -->
-        <div class="absolute inset-0 z-0">
-          <!-- Primary Camera View: Express Train Corridor (User's uploaded photo) -->
-          <div id="cameraRailView" class="absolute inset-0 w-full h-full will-change-transform"
-            style="transform: scale(1.04) translate3d(0px, 0px, 0px);">
-            <img src="./hero-rail.webp" alt="Express Train Corridor"
-              class="w-full h-full object-cover object-center" />
+        <!-- 1. 4-ANGLE MULTI-VIEW CAMERA PERSPECTIVE LAYERS -->
+        <div class="absolute inset-0 z-0 overflow-hidden">
+          <!-- Angle 01: Dual Rail + Flight Sunrise Horizon (1797358259812.jpg) -->
+          <div id="camLayer0" class="cam-layer absolute inset-0 w-full h-full opacity-100 will-change-transform">
+            <img src="./hero-horizon.webp" alt="Vande Bharat Express and Sunrise Flight Horizon"
+              decoding="sync" fetchpriority="high"
+              class="crisp-hero-img w-full h-full object-cover object-center" />
           </div>
 
-          <!-- Secondary Camera View: Sunrise Flight Corridor (User's uploaded photo) -->
-          <div id="cameraFlightView" class="absolute inset-0 w-full h-full opacity-0 will-change-transform"
-            style="transform: scale(1.04) translate3d(0px, 0px, 0px);">
-            <img src="./hero-flight.webp" alt="Sunrise Flight Corridor"
-              class="w-full h-full object-cover object-center" />
+          <!-- Angle 02: Vande Bharat Sleeper Express (Vande_Bharat_Sleeper_Express.jpg) -->
+          <div id="camLayer1" class="cam-layer absolute inset-0 w-full h-full opacity-0 will-change-transform">
+            <img src="./hero-rail.webp" alt="Vande Bharat Sleeper Express"
+              decoding="sync"
+              class="crisp-hero-img w-full h-full object-cover object-center" />
           </div>
 
-          <!-- Porsche-Style Cinematic Lighting Vignette & Architectural Grid -->
-          <div class="absolute inset-0 bg-gradient-to-t from-[#06140E]/92 via-[#06140E]/25 to-[#06140E]/65"></div>
-          <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_32%,rgba(6,20,14,0.68)_100%)]"></div>
+          <!-- Angle 03: Golden Sunset Multi-Track Express Corridor (silver-ringvee-Q6F08X4Okd8-unsplash.jpg) -->
+          <div id="camLayer2" class="cam-layer absolute inset-0 w-full h-full opacity-0 will-change-transform">
+            <img src="./hero-corridor.webp" alt="Express Train on Multi-Track Corridor at Sunset"
+              decoding="sync"
+              class="crisp-hero-img w-full h-full object-cover object-center" />
+          </div>
+
+          <!-- Angle 04: 4K Sunrise Aircraft Wing Above Clouds (johan-van-wambeke-_2VioFUgQVg-unsplash.jpg) -->
+          <div id="camLayer3" class="cam-layer absolute inset-0 w-full h-full opacity-0 will-change-transform">
+            <img src="./hero-flight.webp" alt="Aircraft Wing Above Sunrise Clouds"
+              decoding="sync"
+              class="crisp-hero-img w-full h-full object-cover object-center" />
+          </div>
+
+          <!-- Clean Edge Gradient Vignette & Architectural Grid Lines -->
+          <div class="absolute inset-0 bg-gradient-to-t from-[#06140E]/92 via-transparent to-[#06140E]/60 pointer-events-none"></div>
           <div class="absolute inset-0 porsche-bay-grid pointer-events-none"></div>
         </div>
 
-        <!-- 2. CENTER INTERACTIVE HOTSPOT (Matches Porsche's centered "Select area" focal prompt) -->
+        <!-- 2. CENTER INTERACTIVE HOTSPOT ("Select route") -->
         <div class="relative z-20 h-full w-full flex flex-col items-center justify-center px-4 pointer-events-none">
-          <div id="centerFocusPrompt" class="pointer-events-auto flex flex-col items-center text-center transition-all duration-300">
+          <div id="centerFocusPrompt" class="pointer-events-auto flex flex-col items-center text-center will-change-transform">
 
-            <!-- Interactive Trigger Pill ("Select route" — mirrors Porsche "Select area") -->
             <button type="button" onclick="toggleQuickRouteDrawer()"
-              class="group relative inline-flex items-center gap-3 px-6 py-3 rounded-full bg-black/45 hover:bg-black/70 backdrop-blur-md border border-white/25 hover:border-gold transition-all duration-300 shadow-2xl">
+              class="group relative inline-flex items-center gap-3 px-6 py-3 rounded-full bg-black/50 hover:bg-black/75 backdrop-blur-md border border-white/25 hover:border-gold transition-all duration-300 shadow-2xl">
               <span class="relative w-2.5 h-2.5 rounded-full bg-gold hotspot-ring"></span>
-              <span id="centerPromptText"
-                class="font-display font-medium text-xl sm:text-3xl tracking-tight text-white/95 group-hover:text-white">
+              <span class="font-display font-medium text-xl sm:text-3xl tracking-tight text-white">
                 Select route
               </span>
               <i id="centerPromptChevron" class="ph ph-caret-down text-gold text-lg transition-transform duration-300"></i>
             </button>
 
-            <!-- Subtle Live Telemetry Subtitle under "Select route" -->
             <p id="centerTelemetryCaption"
-              class="mt-3 text-[11px] sm:text-xs font-display uppercase tracking-[0.24em] text-slate-300/90 drop-shadow">
-              01 // Rail &amp; Tatkal • Scroll to inspect journey
+              class="mt-3 text-[11px] sm:text-xs font-display font-semibold uppercase tracking-[0.24em] text-white/95 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
+              01 / 04 // Rail &amp; Air Concierge • Scroll to inspect views
             </p>
 
-            <!-- Expandable Glass Corridor Selector (Opens right in center when "Select route" is clicked) -->
+            <!-- Expandable Glass Route Selector -->
             <div id="quickRouteDrawer"
-              class="hidden mt-5 w-full max-w-xl bg-[#06140E]/90 backdrop-blur-2xl border border-white/15 rounded-2xl p-4 sm:p-5 text-left shadow-[0_25px_70px_rgba(0,0,0,0.85)]">
+              class="hidden mt-5 w-full max-w-xl bg-[#06140E]/92 backdrop-blur-2xl border border-white/15 rounded-2xl p-4 sm:p-5 text-left shadow-[0_25px_70px_rgba(0,0,0,0.85)]">
               <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
                 <span class="text-[11px] font-display font-bold uppercase tracking-[0.2em] text-mintBright">
                   Instant WhatsApp Dispatch
@@ -245,7 +270,7 @@
                   class="flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-mint/20 border border-white/10 hover:border-mintBright transition group">
                   <div>
                     <p class="font-display font-bold text-sm text-white">Chennai → Madurai</p>
-                    <p class="text-[11px] text-slate-400">Vande Bharat • Pandian Exp</p>
+                    <p class="text-[11px] text-slate-400">20665 Vande Bharat • 12637 Pandian</p>
                   </div>
                   <i class="ph ph-arrow-up-right text-gold group-hover:translate-x-0.5 transition-transform"></i>
                 </a>
@@ -255,7 +280,7 @@
                   class="flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-mint/20 border border-white/10 hover:border-mintBright transition group">
                   <div>
                     <p class="font-display font-bold text-sm text-white">Bengaluru → Chennai</p>
-                    <p class="text-[11px] text-slate-400">Shatabdi • Double Decker</p>
+                    <p class="text-[11px] text-slate-400">12028 Shatabdi • Double Decker</p>
                   </div>
                   <i class="ph ph-arrow-up-right text-gold group-hover:translate-x-0.5 transition-transform"></i>
                 </a>
@@ -265,7 +290,7 @@
                   class="flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-mint/20 border border-white/10 hover:border-mintBright transition group">
                   <div>
                     <p class="font-display font-bold text-sm text-white">Coimbatore → Chennai</p>
-                    <p class="text-[11px] text-slate-400">Cheran • Intercity Exp</p>
+                    <p class="text-[11px] text-slate-400">12674 Cheran • Intercity Exp</p>
                   </div>
                   <i class="ph ph-arrow-up-right text-gold group-hover:translate-x-0.5 transition-transform"></i>
                 </a>
@@ -285,19 +310,17 @@
           </div>
         </div>
 
-        <!-- 3. BOTTOM-LEFT EDITORIAL HEADLINE & BOTTOM-RIGHT CAMERA SWITCHER -->
-        <!-- Mirrors Porsche's bottom-left "Porsche Motorsport. From racing to everything we are." + bottom-right thumbnail -->
+        <!-- 3. BOTTOM-LEFT EDITORIAL STATEMENT & BOTTOM-RIGHT 4-VIEW SWITCHER -->
         <div class="absolute bottom-0 left-0 right-0 z-30 pb-6 sm:pb-10 px-4 sm:px-8 lg:px-12 pointer-events-none">
           <div class="max-w-[1480px] mx-auto flex flex-col sm:flex-row sm:items-end justify-between gap-6">
 
             <!-- Bottom-Left Editorial Statement -->
             <div class="pointer-events-auto max-w-2xl">
-              <p class="font-display font-bold text-xl sm:text-3xl lg:text-[2.15rem] leading-[1.18] tracking-tight text-white drop-shadow-md">
+              <p class="font-display font-bold text-xl sm:text-3xl lg:text-[2.15rem] leading-[1.18] tracking-tight text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)]">
                 TripMint Concierge.<br />
-                <span class="text-slate-300 font-medium">From WhatsApp message to confirmed seat.</span>
+                <span class="text-slate-200 font-medium">From WhatsApp message to confirmed seat.</span>
               </p>
 
-              <!-- Minimal Action & Scroll Indicator Strip -->
               <div class="mt-4 flex flex-wrap items-center gap-4">
                 <a href="https://wa.me/919087996351?text=Hi%20TripMint!%20I%20would%20like%20to%20book%20a%20ticket."
                   target="_blank" rel="noopener noreferrer"
@@ -306,31 +329,34 @@
                   <i class="ph ph-arrow-right text-sm"></i>
                 </a>
 
-                <span class="text-xs text-slate-300 flex items-center gap-2">
-                  <span class="w-1.5 h-1.5 rounded-full bg-mintBright"></span>
-                  Tatkal • Express Trains • Flights
-                </span>
+                <!-- 4-Dot Camera Angle Indicator -->
+                <div class="flex items-center gap-1.5 bg-black/45 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/15">
+                  <button type="button" onclick="setCameraView(0)" id="dot0" aria-label="View 1" class="w-5 h-1.5 rounded-full bg-gold transition-all"></button>
+                  <button type="button" onclick="setCameraView(1)" id="dot1" aria-label="View 2" class="w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white transition-all"></button>
+                  <button type="button" onclick="setCameraView(2)" id="dot2" aria-label="View 3" class="w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white transition-all"></button>
+                  <button type="button" onclick="setCameraView(3)" id="dot3" aria-label="View 4" class="w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white transition-all"></button>
+                </div>
               </div>
             </div>
 
-            <!-- Bottom-Right Interactive Camera Angle / Mode Thumbnail Switcher (Exact Porsche Bottom-Right Box) -->
+            <!-- Bottom-Right Interactive Camera Angle Thumbnail Switcher -->
             <div class="pointer-events-auto flex items-center gap-3 self-end">
               <div class="text-right hidden md:block">
-                <p id="thumbLabelTitle" class="text-[11px] font-display font-bold uppercase tracking-widest text-white">
-                  Switch to Air View
+                <p id="thumbLabelTitle" class="text-[11px] font-display font-bold uppercase tracking-widest text-white drop-shadow">
+                  Next: Vande Bharat View
                 </p>
-                <p id="thumbLabelSub" class="text-[10px] text-slate-400">
-                  02 / 02 • Domestic &amp; Intl Flights
+                <p id="thumbLabelSub" class="text-[10px] text-slate-300 drop-shadow">
+                  02 / 04 • Express Rail Fleet
                 </p>
               </div>
 
-              <button type="button" onclick="toggleStageMode()" aria-label="Switch Camera View"
+              <button type="button" onclick="cycleCameraView()" aria-label="Next Camera View"
                 class="corner-thumb-card relative w-24 h-16 sm:w-28 sm:h-20 rounded-xl overflow-hidden group focus:outline-none">
-                <img id="cornerThumbImg" src="./hero-flight.webp" alt="Switch View Preview"
-                  class="w-full h-full object-cover opacity-85 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" />
-                <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
-                <span class="absolute bottom-1.5 right-1.5 w-6 h-6 rounded-md bg-black/70 border border-white/25 text-white flex items-center justify-center text-xs">
-                  <i class="ph ph-arrows-left-right"></i>
+                <img id="cornerThumbImg" src="./hero-rail.webp" alt="Next Camera Angle"
+                  class="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+                <span class="absolute bottom-1.5 right-1.5 w-6 h-6 rounded-md bg-black/75 border border-white/25 text-white flex items-center justify-center text-xs">
+                  <i class="ph ph-camera-rotate"></i>
                 </span>
               </button>
             </div>
@@ -341,7 +367,7 @@
       </div>
     </section>
 
-    <!-- Anchor for Chapter 02 (Next Section) -->
+    <!-- Anchors for Next Chapters -->
     <div id="chapter-02"></div>
     <div id="chapter-03"></div>
     <div id="chapter-04"></div>
@@ -350,11 +376,13 @@
   <script>
     gsap.registerPlugin(ScrollTrigger);
 
-    // 1. Lenis Luxury Inertial Smooth Scroll
+    // 1. Buttery 120FPS Lenis Smooth Scroll
+    let lenis = null;
     if (typeof Lenis !== 'undefined') {
-      const lenis = new Lenis({
-        duration: 1.25,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lenis = new Lenis({
+        lerp: 0.075,
+        wheelMultiplier: 0.9,
+        touchMultiplier: 1.4,
         smoothWheel: true
       });
       lenis.on('scroll', ScrollTrigger.update);
@@ -377,80 +405,96 @@
       }
     }
 
-    // 3. Switch Between Rail Corridor View and Flight Corridor View
-    let activeMode = 'rail';
-    function setStageMode(mode) {
-      if (activeMode === mode) return;
-      activeMode = mode;
-
-      const railView = document.getElementById('cameraRailView');
-      const flightView = document.getElementById('cameraFlightView');
-      const navRail = document.getElementById('navRail');
-      const navFlight = document.getElementById('navFlight');
-      const caption = document.getElementById('centerTelemetryCaption');
-      const thumbImg = document.getElementById('cornerThumbImg');
-      const thumbTitle = document.getElementById('thumbLabelTitle');
-      const thumbSub = document.getElementById('thumbLabelSub');
-
-      if (mode === 'flight') {
-        gsap.to(railView, { opacity: 0, duration: 0.7, ease: 'power2.inOut' });
-        gsap.to(flightView, { opacity: 1, duration: 0.7, ease: 'power2.inOut' });
-
-        navFlight.className = 'px-3.5 py-1.5 rounded-full bg-white/12 text-white transition';
-        navRail.className = 'px-3.5 py-1.5 rounded-full text-slate-300 hover:text-white transition';
-
-        caption.textContent = '02 // Domestic & International Flights • All-Inclusive Fares';
-        thumbImg.src = './hero-rail.webp';
-        thumbTitle.textContent = 'Switch to Rail View';
-        thumbSub.textContent = '01 / 02 • Express & Tatkal';
-      } else {
-        gsap.to(railView, { opacity: 1, duration: 0.7, ease: 'power2.inOut' });
-        gsap.to(flightView, { opacity: 0, duration: 0.7, ease: 'power2.inOut' });
-
-        navRail.className = 'px-3.5 py-1.5 rounded-full bg-white/12 text-white transition';
-        navFlight.className = 'px-3.5 py-1.5 rounded-full text-slate-300 hover:text-white transition';
-
-        caption.textContent = '01 // Rail & Tatkal • Scroll to inspect journey';
-        thumbImg.src = './hero-flight.webp';
-        thumbTitle.textContent = 'Switch to Air View';
-        thumbSub.textContent = '02 / 02 • Domestic & Intl Flights';
+    // 3. 4-Angle Porsche Camera View Configuration
+    const cameraViews = [
+      {
+        caption: '01 / 04 // Rail & Air Concierge • Scroll to inspect views',
+        nextTitle: 'Next: Vande Bharat View',
+        nextSub: '02 / 04 • Express Rail Fleet',
+        nextThumb: './hero-rail.webp'
+      },
+      {
+        caption: '02 / 04 // Vande Bharat Sleeper • Priority Tatkal & Advance',
+        nextTitle: 'Next: Sunset Corridor',
+        nextSub: '03 / 04 • Multi-Track Express',
+        nextThumb: './hero-corridor.webp'
+      },
+      {
+        caption: '03 / 04 // Overnight Express Corridors • All-Inclusive Fares',
+        nextTitle: 'Next: Sunrise Flight View',
+        nextSub: '04 / 04 • Domestic & Intl Air',
+        nextThumb: './hero-flight.webp'
+      },
+      {
+        caption: '04 / 04 // Domestic & International Flights • Zero Hidden Fees',
+        nextTitle: 'Back: Overview Horizon',
+        nextSub: '01 / 04 • Rail & Air Concierge',
+        nextThumb: './hero-horizon.webp'
       }
+    ];
+
+    let activeViewIdx = 0;
+    function setCameraView(idx) {
+      if (activeViewIdx === idx) return;
+      activeViewIdx = idx;
+
+      for (let i = 0; i < 4; i++) {
+        const layer = document.getElementById(`camLayer${i}`);
+        const navBtn = document.getElementById(`navAngle${i}`);
+        const dotBtn = document.getElementById(`dot${i}`);
+
+        if (i === idx) {
+          gsap.to(layer, { opacity: 1, duration: 0.75, ease: 'power2.inOut', overwrite: 'auto' });
+          if (navBtn) navBtn.className = 'px-3.5 py-1.5 rounded-full bg-white/15 text-white transition';
+          if (dotBtn) dotBtn.className = 'w-5 h-1.5 rounded-full bg-gold transition-all';
+        } else {
+          gsap.to(layer, { opacity: 0, duration: 0.75, ease: 'power2.inOut', overwrite: 'auto' });
+          if (navBtn) navBtn.className = 'px-3.5 py-1.5 rounded-full text-slate-300 hover:text-white transition';
+          if (dotBtn) dotBtn.className = 'w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white transition-all';
+        }
+      }
+
+      const meta = cameraViews[idx];
+      document.getElementById('centerTelemetryCaption').textContent = meta.caption;
+      document.getElementById('thumbLabelTitle').textContent = meta.nextTitle;
+      document.getElementById('thumbLabelSub').textContent = meta.nextSub;
+      document.getElementById('cornerThumbImg').src = meta.nextThumb;
     }
 
-    function toggleStageMode() {
-      setStageMode(activeMode === 'rail' ? 'flight' : 'rail');
+    function cycleCameraView() {
+      setCameraView((activeViewIdx + 1) % 4);
     }
 
-    // 4. Porsche Pit-Lane Camera Push-In & Angle Shift on Scroll
-    // Scroll down pushes the camera smoothly toward the subject (like zooming around the Porsche race car)
-    // and transitions seamlessly between Rail Corridor and Air Corridor!
+    // 4. Silky-Smooth 4-Stage Scroll Camera Animation (Porsche Pit-Bay Multi-Angle Inspection)
+    const layers = [0, 1, 2, 3].map(i => document.getElementById(`camLayer${i}`));
+    const scaleSetters = layers.map(el => gsap.quickTo(el, 'scale', { duration: 0.65, ease: 'power3.out' }));
+    const xSetters = layers.map(el => gsap.quickTo(el, 'x', { duration: 0.65, ease: 'power3.out' }));
+    const ySetters = layers.map(el => gsap.quickTo(el, 'y', { duration: 0.65, ease: 'power3.out' }));
+    const promptYTo = gsap.quickTo(document.getElementById('centerFocusPrompt'), 'y', { duration: 0.65, ease: 'power3.out' });
+
     ScrollTrigger.create({
       trigger: '#chapter-01',
       start: 'top top',
-      end: '+=180%',
+      end: '+=240%',
       pin: '#heroStage',
-      scrub: 0.65,
+      scrub: true,
       onUpdate: (self) => {
         const p = self.progress; // 0.0 -> 1.0
-        const railView = document.getElementById('cameraRailView');
-        const flightView = document.getElementById('cameraFlightView');
-        const centerPrompt = document.getElementById('centerFocusPrompt');
+        const scaleVal = 1.0 + p * 0.08;
+        const panX = -p * 18;
+        const panY = -p * 10;
 
-        // Smooth camera push-in + subtle lateral dolly pan (matches Porsche camera movement)
-        const scaleVal = 1.04 + p * 0.22;
-        const panX = -p * 26;
-        const panY = -p * 14;
-        railView.style.transform = `scale(${scaleVal}) translate3d(${panX}px, ${panY}px, 0px)`;
-        flightView.style.transform = `scale(${scaleVal}) translate3d(${panX}px, ${panY}px, 0px)`;
+        for (let i = 0; i < 4; i++) {
+          scaleSetters[i](scaleVal);
+          xSetters[i](panX);
+          ySetters[i](panY);
+        }
+        promptYTo(-p * 16);
 
-        // Subtle scale response on center "Select route" prompt
-        centerPrompt.style.transform = `translate3d(0, ${-p * 18}px, 0)`;
-
-        // Automatic camera angle switch at 50% scroll depth
-        if (p >= 0.5 && activeMode !== 'flight') {
-          setStageMode('flight');
-        } else if (p < 0.5 && activeMode !== 'rail') {
-          setStageMode('rail');
+        // Smoothly transition across all 4 uploaded views as the user scrolls
+        const targetIdx = p < 0.25 ? 0 : p < 0.50 ? 1 : p < 0.75 ? 2 : 3;
+        if (targetIdx !== activeViewIdx) {
+          setCameraView(targetIdx);
         }
       }
     });
